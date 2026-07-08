@@ -18,9 +18,9 @@ Requirements for initial release (34 total). Each maps to roadmap phases.
 
 ### Modeling
 
-- [ ] **MODL-01**: Train an XGBoost probability-of-default model inside a single scikit-learn Pipeline (ColumnTransformer + classifier)
+- [x] **MODL-01**: Train an XGBoost probability-of-default model inside a single scikit-learn Pipeline (ColumnTransformer + classifier)
 - [ ] **MODL-02**: Calibrate probabilities with `CalibratedClassifierCV(cv="prefit")` on a held-out calibration slice
-- [ ] **MODL-03**: Apply monotonic constraints where domain logic requires (e.g., higher DTI never lowers risk)
+- [x] **MODL-03**: Apply monotonic constraints where domain logic requires (e.g., higher DTI never lowers risk)
 - [ ] **MODL-04**: Produce a risk score + approve/decline decision at a tunable, documented threshold
 - [ ] **MODL-05**: Serialize one artifact bundle (`pipeline + calibrator + metadata`) as the sole train→serve contract
 
@@ -100,9 +100,9 @@ Which phases cover which requirements. Populated during roadmap creation.
 | DATA-04 | Phase 1 | Complete |
 | DATA-05 | Phase 1 | Complete |
 | DATA-06 | Phase 1 | Complete |
-| MODL-01 | Phase 2 | Pending |
+| MODL-01 | Phase 2 | Complete |
 | MODL-02 | Phase 2 | Pending |
-| MODL-03 | Phase 2 | Pending |
+| MODL-03 | Phase 2 | Complete |
 | MODL-04 | Phase 2 | Pending |
 | MODL-05 | Phase 2 | Pending |
 | EVAL-01 | Phase 3 | Pending |

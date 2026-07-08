@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 2 context gathered
-last_updated: "2026-07-08T16:47:14.798Z"
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-07-08T17:09:05.501Z"
 progress:
   total_phases: 6
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 7
+  completed_plans: 4
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-07-08)
 
 **Core value:** An underwriter (or interviewer) can enter a deal's parameters and instantly see a defensible, explainable approve/decline decision with the top reasons — proving the model reduces default risk *and* survives a fair-lending audit.
-**Current focus:** Phase 01 — data-foundation-leakage-safe-feature-engineering
+**Current focus:** Phase 02 — model-training-calibration
 
 ## Current Position
 
-Phase: 2
-Plan: Not started
+Phase: 02 (model-training-calibration) — EXECUTING
+Plan: 2 of 4
 
 ## Performance Metrics
 
@@ -49,6 +49,7 @@ Plan: Not started
 | Phase 01 P01 | 35min | 3 tasks | 14 files |
 | Phase 01 P02 | 12min | 2 tasks | 4 files |
 | Phase 01 P03 | 10min | 3 tasks | 6 files |
+| Phase 02 P01 | 9 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -67,6 +68,9 @@ Recent decisions affecting current work:
 - [Phase 01]: select_features() enforces FEATURE_ALLOWLIST by explicit .loc construction (structurally impossible for a disallowed column to reach X_model), carving PROXY_COLS into a separate never-modeled frame
 - [Phase 01]: time_aware_split() produces 4 strictly chronological slices via stable sort + integer row-index cuts on SPLIT_FRACTIONS; never random shuffle
 - [Phase 01]: Leakage test (DATA-05) uses add-k (k=10) smoothed target encoding for categorical standalone-AUC scoring; fixed two accidental fixture confounds (emp_length, delinq_2yrs) it surfaced rather than loosening LEAKAGE_AUC_THRESHOLD
+- [Phase 02]: Cast categorical columns from pandas nullable string dtype to numpy object dtype (na_value=np.nan) before SimpleImputer to avoid pd.NA TypeError
+- [Phase 02]: No StandardScaler in the preprocessor: XGBoost is scale-invariant and unscaled values keep SHAP interpretable in original units
+- [Phase 02]: credit_history_years computed relative to fixed DATA_SNAPSHOT anchor for train/serve determinism
 
 ### Pending Todos
 
@@ -79,6 +83,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-08T16:47:14.792Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-model-training-calibration/02-CONTEXT.md
+Last session: 2026-07-08T17:09:05.496Z
+Stopped at: Completed 02-01-PLAN.md
+Resume file: None
