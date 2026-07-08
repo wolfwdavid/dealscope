@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 03-02-PLAN.md
-last_updated: "2026-07-08T19:00:25.460Z"
+stopped_at: Completed 03-03-PLAN.md
+last_updated: "2026-07-08T19:41:05.896Z"
 progress:
   total_phases: 6
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 10
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
@@ -55,6 +55,7 @@ Plan: 3 of 3
 | Phase 02 P04 | 4 | 2 tasks | 5 files |
 | Phase 03 P01 | 12 | 2 tasks | 5 files |
 | Phase 03 P02 | 6 | 2 tasks | 3 files |
+| Phase 03 P03 | 38 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -88,6 +89,9 @@ Recent decisions affecting current work:
 - [Phase 03]: expected_loss_reduction headline isolates model discriminative value (approved-bad loss vs approve-all bad-loan-only loss); fuller cost accounting lives in scenario_table's expected_loss column
 - [Phase 03]: Segments below MIN_SEGMENT_COUNT reported-but-not-flagged (excluded from four-fifths baseline) to avoid tiny-segment noise
 - [Phase 03]: ecoa_posture_markdown() takes zero arguments by design, structurally preventing fabricated protected-class figures
+- [Phase 03]: evaluate_on_test threads raw y_test/p_bad through a private _raw key so build_report can plot without re-scoring; write_metrics_json always strips it before dumping
+- [Phase 03]: metrics.json NaN/inf sanitized to null via a recursive _sanitize() before json.dump, so single-class test-slice AUC/KS stay valid JSON
+- [Phase 03]: reports/ (metrics.json, EVALUATION.md, figures/) gitignored as generated build output, mirroring the models/ precedent
 
 ### Pending Todos
 
@@ -100,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-08T19:00:25.453Z
-Stopped at: Completed 03-02-PLAN.md
+Last session: 2026-07-08T19:41:05.890Z
+Stopped at: Completed 03-03-PLAN.md
 Resume file: None
