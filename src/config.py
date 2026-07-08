@@ -102,3 +102,51 @@ SPLIT_FRACTIONS = {"train": 0.60, "calibration": 0.15, "validation": 0.15, "test
 
 # --- Leakage test standalone-AUC flag threshold (Claude discretion ~0.75, tunable) ---
 LEAKAGE_AUC_THRESHOLD = 0.75
+
+# --- Phase 2: Monotone constraints (D-03) ---
+# +1 => feature increase must NOT decrease P(bad); -1 => must NOT increase P(bad).
+# Keyed by the ORIGINAL feature name (preprocessor emits these names unprefixed).
+MONOTONE_CONSTRAINTS = {
+    "dti": 1,
+    "fico_range_low": -1,
+    "fico_range_high": -1,
+    "delinq_2yrs": 1,
+}
+
+# --- Phase 2: Cost-based expected-loss threshold defaults (D-01/D-02) ---
+# Per unit of principal: approving a bad loan costs DEFAULT_LGD (loss given default);
+# declining a good loan costs DEFAULT_MARGIN (foregone net margin). Tunable at call time.
+DEFAULT_LGD = 0.60
+DEFAULT_MARGIN = 0.10
+
+# --- Phase 2: XGBoost base params (D-04/D-05); scale_pos_weight set at fit time ---
+XGB_BASE_PARAMS = {
+    "objective": "binary:logistic",
+    "eval_metric": "auc",
+    "tree_method": "hist",
+    "random_state": RANDOM_SEED,
+    "n_jobs": 1,
+}
+
+# --- Phase 2: small, documented hyperparameter search grid (D-04) ---
+# 2x2x2 = 8 candidates; the other named params are fixed at sensible defaults and
+# documented here as part of the search space. Selection is by VALIDATION-slice AUC
+# (never the test slice) via a manual loop in src/training/train.py.
+XGB_SEARCH_SPACE = {
+    "max_depth": [3, 4],
+    "learning_rate": [0.05, 0.1],
+    "n_estimators": [200, 400],
+    "min_child_weight": [5],
+    "subsample": [0.9],
+    "colsample_bytree": [0.9],
+}
+
+# --- Phase 2: credit-history feature anchor (Claude discretion) ---
+# earliest_cr_line -> credit_history_years is computed relative to this fixed anchor so
+# the transform is stateless and IDENTICAL at train and serve time (documented approximation;
+# a real system would anchor on the application date).
+CREDIT_HISTORY_ASOF = DATA_SNAPSHOT  # "2018-12-31"
+
+# --- Phase 2: single serialized artifact bundle (D-07 / MODL-05) ---
+MODELS_DIR = PROJECT_ROOT / "models"
+ARTIFACT_PATH = MODELS_DIR / "pipeline.joblib"

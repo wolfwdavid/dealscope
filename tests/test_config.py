@@ -11,15 +11,19 @@ from src.config import (
     BAD_STATUSES,
     CATEGORICAL_FEATURES,
     DATE_FEATURES,
+    DEFAULT_LGD,
+    DEFAULT_MARGIN,
     EXCLUDED_LC_DECISION,
     EXCLUDED_LEAKAGE,
     FEATURE_ALLOWLIST,
     GOOD_STATUSES,
+    MONOTONE_CONSTRAINTS,
     NUMERIC_FEATURES,
     PROXY_COLS,
     SPLIT_COL,
     SPLIT_FRACTIONS,
     TARGET_COL,
+    XGB_SEARCH_SPACE,
 )
 from tests.fixtures.synthetic_lc import make_synthetic_lc
 
@@ -113,3 +117,26 @@ def test_loan_status_values_present_in_fixture():
     assert BAD_STATUSES <= statuses
     for drop_status in ("Current", "Issued", "In Grace Period", "Late (31-120 days)"):
         assert drop_status in statuses
+
+
+def test_monotone_constraints_keys_are_numeric_features():
+    """Every constrained feature must survive preprocessing under its own
+    name, which requires it to be one of the raw NUMERIC_FEATURES (Phase 2
+    plan 02-01: the preprocessor emits numeric names unprefixed)."""
+    assert set(MONOTONE_CONSTRAINTS) <= set(NUMERIC_FEATURES)
+
+
+def test_monotone_constraints_values_are_valid_directions():
+    assert set(MONOTONE_CONSTRAINTS.values()) <= {-1, 1}
+
+
+def test_cost_defaults_are_valid_fractions():
+    assert isinstance(DEFAULT_LGD, float) and 0 < DEFAULT_LGD < 1
+    assert isinstance(DEFAULT_MARGIN, float) and 0 < DEFAULT_MARGIN < 1
+
+
+def test_xgb_search_space_params_are_nonempty_lists():
+    for param, values in XGB_SEARCH_SPACE.items():
+        assert isinstance(values, list) and len(values) > 0, (
+            f"XGB_SEARCH_SPACE[{param!r}] must be a non-empty list"
+        )
