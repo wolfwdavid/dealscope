@@ -35,7 +35,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-01-PLAN.md — Repo scaffolding, config allowlist manifest & synthetic LC fixture (DATA-04)
-- [ ] 01-02-PLAN.md — Raw loader with file-missing guard, target definition & matured-cohort filter (DATA-01/02/03)
+- [x] 01-02-PLAN.md — Raw loader with file-missing guard, target definition & matured-cohort filter (DATA-01/02/03)
 - [ ] 01-03-PLAN.md — Allowlist feature selection, time-aware issue_d split & leakage test (DATA-04/05/06)
 
 ### Phase 2: Model Training & Calibration

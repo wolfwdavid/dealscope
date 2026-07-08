@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-07-08T13:43:41.404Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-07-08T13:48:14.126Z"
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-07-08)
 ## Current Position
 
 Phase: 01 (data-foundation-leakage-safe-feature-engineering) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 
 ## Performance Metrics
 
@@ -47,6 +47,7 @@ Plan: 2 of 3
 
 *Updated after each plan completion*
 | Phase 01 P01 | 35min | 3 tasks | 14 files |
+| Phase 01 P02 | 12min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -60,6 +61,8 @@ Recent decisions affecting current work:
 - [Phase 01]: src/config.py encodes D-04..D-09 verbatim as importable allowlist/target constants; allowlist provably disjoint from LC-decision, leakage, and proxy columns
 - [Phase 01]: Raw synthetic fixture omits a pre-baked 'bad' column (derived later by clean() in 01-02), matching real raw LC CSV shape
 - [Phase 01]: Fixture includes the full EXCLUDED_LEAKAGE column list (16 cols) rather than a partial subset for an exhaustive drift-guard test
+- [Phase 01]: src/data/load.py drops rows with unparseable issue_d or null loan_status at load time; no feature-value imputation happens until Phase 2 preprocessing
+- [Phase 01]: matured-cohort maturity computed via vectorized Period arithmetic (issue_d.dt.to_period + months) rather than row-wise DateOffset, avoiding a pandas PerformanceWarning
 
 ### Pending Todos
 
@@ -72,6 +75,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-08T13:43:41.398Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-07-08T13:48:14.120Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
