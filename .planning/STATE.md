@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-07-08T17:14:50.151Z"
+stopped_at: Completed 02-03-PLAN.md
+last_updated: "2026-07-08T17:19:29.138Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 7
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-07-08)
 ## Current Position
 
 Phase: 02 (model-training-calibration) — EXECUTING
-Plan: 3 of 4
+Plan: 4 of 4
 
 ## Performance Metrics
 
@@ -51,6 +51,7 @@ Plan: 3 of 4
 | Phase 01 P03 | 10min | 3 tasks | 6 files |
 | Phase 02 P01 | 9 | 2 tasks | 4 files |
 | Phase 02 P02 | 5 | 2 tasks | 2 files |
+| Phase 02 P03 | 3 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,8 @@ Recent decisions affecting current work:
 - [Phase 02]: Added a sanitize Pipeline step to strip XGBoost-forbidden characters ([, ], <) from one-hot column names, discovered via emp_length's '< 1 year' category
 - [Phase 02]: Hyperparameter search uses a hand-rolled itertools.product grid loop scored on the validation slice only, not GridSearchCV
 - [Phase 02]: monotone_constraints applied as a dict keyed by original feature name, robust to one-hot width
+- [Phase 02]: calibrate() is a minimal literal CalibratedClassifierCV(cv=prefit) wrapper; single-class-slice fallback lives only in the test's calibration-set helper, not production code
+- [Phase 02]: expected_loss_threshold ties resolve to the lowest (stricter) threshold via ascending-grid argmin
 
 ### Pending Todos
 
@@ -87,6 +90,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-08T17:14:50.144Z
-Stopped at: Completed 02-02-PLAN.md
+Last session: 2026-07-08T17:19:29.131Z
+Stopped at: Completed 02-03-PLAN.md
 Resume file: None
