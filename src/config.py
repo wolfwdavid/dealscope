@@ -155,3 +155,9 @@ ARTIFACT_PATH = MODELS_DIR / "pipeline.joblib"
 SEGMENT_COL = "addr_state"        # geography PROXY dimension (never a model input)
 FOUR_FIFTHS_RATIO = 0.80          # EEOC/fair-lending 80% adverse-impact-ratio rule
 MIN_SEGMENT_COUNT = 20            # segments smaller than this are reported but not flagged/baseline-eligible
+
+# --- Phase 3: report outputs (D-04); generated build artifacts, gitignored ---
+REPORTS_DIR = PROJECT_ROOT / "reports"
+FIGURES_DIR = REPORTS_DIR / "figures"
+METRICS_JSON_PATH = REPORTS_DIR / "metrics.json"
+EVALUATION_MD_PATH = REPORTS_DIR / "EVALUATION.md"
