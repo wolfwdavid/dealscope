@@ -14,6 +14,7 @@ An underwriter (or interviewer) can enter a deal's parameters and instantly see 
 
 - ✓ Leakage-free, time-aware Lending Club data foundation + documented feature allowlist — Phase 1 (DATA-01…06; 32 tests green, CI-breaking leakage guard, grade/int_rate excluded, chronological split)
 - ✓ Single trained, calibrated XGBoost PD model artifact (the train→serve contract) — Phase 2 (MODL-01…05; 60 tests green, cv="prefit" calibration, monotone constraints on DTI/FICO/delinquencies, cost-based expected-loss threshold, one joblib bundle)
+- ✓ Evaluation metrics + honest fair-lending documentation — Phase 3 (EVAL-01…04, FAIR-01…03; 103 tests green, metrics.json + EVALUATION.md + plots, expected-loss business framing, four-fifths geographic parity check, ECOA posture disclosing no protected-class fields)
 
 ### Active
 
@@ -76,4 +77,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-08 after Phase 2 (Model Training & Calibration) completion*
+*Last updated: 2026-07-08 after Phase 3 (Evaluation & Fair-Lending Documentation) completion*
