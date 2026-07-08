@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-03-PLAN.md
-last_updated: "2026-07-08T17:19:29.138Z"
+stopped_at: Completed 02-04-PLAN.md
+last_updated: "2026-07-08T17:24:30.215Z"
 progress:
   total_phases: 6
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 7
-  completed_plans: 6
+  completed_plans: 7
 ---
 
 # Project State
@@ -52,6 +52,7 @@ Plan: 4 of 4
 | Phase 02 P01 | 9 | 2 tasks | 4 files |
 | Phase 02 P02 | 5 | 2 tasks | 2 files |
 | Phase 02 P03 | 3 | 2 tasks | 4 files |
+| Phase 02 P04 | 4 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,8 @@ Recent decisions affecting current work:
 - [Phase 02]: monotone_constraints applied as a dict keyed by original feature name, robust to one-hot width
 - [Phase 02]: calibrate() is a minimal literal CalibratedClassifierCV(cv=prefit) wrapper; single-class-slice fallback lives only in the test's calibration-set helper, not production code
 - [Phase 02]: expected_loss_threshold ties resolve to the lowest (stricter) threshold via ascending-grid argmin
+- [Phase 02]: models/ artifact output directory gitignored; pipeline.joblib is a build output, never committed
+- [Phase 02]: build_full_artifact orchestrates train->calibrate->threshold->metadata without touching the test slice; no single-class-calibration fallback added to production code (matches 02-03 precedent)
 
 ### Pending Todos
 
@@ -90,6 +93,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-08T17:19:29.131Z
-Stopped at: Completed 02-03-PLAN.md
+Last session: 2026-07-08T17:24:30.209Z
+Stopped at: Completed 02-04-PLAN.md
 Resume file: None

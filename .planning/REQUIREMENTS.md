@@ -22,7 +22,7 @@ Requirements for initial release (34 total). Each maps to roadmap phases.
 - [x] **MODL-02**: Calibrate probabilities with `CalibratedClassifierCV(cv="prefit")` on a held-out calibration slice
 - [x] **MODL-03**: Apply monotonic constraints where domain logic requires (e.g., higher DTI never lowers risk)
 - [x] **MODL-04**: Produce a risk score + approve/decline decision at a tunable, documented threshold
-- [ ] **MODL-05**: Serialize one artifact bundle (`pipeline + calibrator + metadata`) as the sole train→serve contract
+- [x] **MODL-05**: Serialize one artifact bundle (`pipeline + calibrator + metadata`) as the sole train→serve contract
 
 ### Evaluation
 
@@ -104,7 +104,7 @@ Which phases cover which requirements. Populated during roadmap creation.
 | MODL-02 | Phase 2 | Complete |
 | MODL-03 | Phase 2 | Complete |
 | MODL-04 | Phase 2 | Complete |
-| MODL-05 | Phase 2 | Pending |
+| MODL-05 | Phase 2 | Complete |
 | EVAL-01 | Phase 3 | Pending |
 | EVAL-02 | Phase 3 | Pending |
 | EVAL-03 | Phase 3 | Pending |

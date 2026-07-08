@@ -54,7 +54,7 @@ Plans:
 - [x] 02-01-PLAN.md — Config modeling constants + ColumnTransformer preprocessor (numeric impute, credit-age, one-hot; named output) (MODL-01/03)
 - [x] 02-02-PLAN.md — XGBoost training: monotone constraints + scale_pos_weight + validation-slice hyperparameter search (MODL-01/03)
 - [x] 02-03-PLAN.md — CalibratedClassifierCV(cv="prefit") calibration + cost-based expected-loss threshold (MODL-02/04)
-- [ ] 02-04-PLAN.md — Single {pipeline, calibrator, metadata} artifact bundle + end-to-end orchestrator (MODL-05)
+- [x] 02-04-PLAN.md — Single {pipeline, calibrator, metadata} artifact bundle + end-to-end orchestrator (MODL-05)
 
 ### Phase 3: Evaluation & Fair-Lending Documentation
 **Goal**: Model quality and fair-lending posture are measured, documented, and machine-readable.
