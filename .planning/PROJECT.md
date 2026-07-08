@@ -12,7 +12,7 @@ An underwriter (or interviewer) can enter a deal's parameters and instantly see 
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Leakage-free, time-aware Lending Club data foundation + documented feature allowlist — Phase 1 (DATA-01…06; 32 tests green, CI-breaking leakage guard, grade/int_rate excluded, chronological split)
 
 ### Active
 
@@ -75,4 +75,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-08 after initialization*
+*Last updated: 2026-07-08 after Phase 1 (Data Foundation) completion*
