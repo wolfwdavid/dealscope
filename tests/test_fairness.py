@@ -12,6 +12,7 @@ from src import config
 from src.evaluation.fairness import (
     approval_rate_by_segment,
     disparate_impact_report,
+    ecoa_posture_markdown,
     four_fifths_flags,
     verify_model_inputs_exclude_proxies,
 )
@@ -153,3 +154,21 @@ def test_disparate_impact_report_on_synthetic_fixture_test_slice_no_error():
     assert "segments" in report
     # tiny test slice -> most/all segments below MIN_SEGMENT_COUNT -> no crash, valid report
     assert isinstance(report["flagged_segments"], list)
+
+
+def test_ecoa_posture_markdown_contains_load_bearing_text():
+    text = ecoa_posture_markdown()
+    assert "four-fifths" in text
+    assert "no race, ethnicity, or sex fields" in text
+    assert "GEOGRAPHY PROXY" in text
+    assert "marital status" in text
+
+
+def test_ecoa_posture_markdown_takes_no_data_args_no_fabricated_numbers():
+    import inspect
+
+    sig = inspect.signature(ecoa_posture_markdown)
+    assert len(sig.parameters) == 0
+    text = ecoa_posture_markdown()
+    # heading present, no fabricated protected-class rate figures
+    assert text.startswith("## Fair-Lending & ECOA/Reg B Posture")

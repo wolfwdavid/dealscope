@@ -20,6 +20,12 @@ dominating the result. On the synthetic fixture's small test slice, most/all
 addr_state segments fall below ``MIN_SEGMENT_COUNT``, so
 ``disparate_impact_report`` returns a valid, empty-flagged report rather than
 crashing or fabricating a signal from a handful of rows.
+
+``ecoa_posture_markdown`` returns fixed, honest prose (D-02): the Lending Club
+dataset has no race/ethnicity/sex fields, so a genuine protected-class
+disparate-impact test is impossible on this data, and the geographic
+four-fifths check is disclosed as an illustrative GEOGRAPHY PROXY, not a true
+protected-class audit. No protected-class labels are ever fabricated here.
 """
 
 import numpy as np
@@ -113,3 +119,44 @@ def verify_model_inputs_exclude_proxies(feature_list=None, proxy_cols=None) -> d
         "violations": violations,
         "proxy_cols_checked": proxies,
     }
+
+
+def ecoa_posture_markdown() -> str:
+    """Fixed, honest ECOA/Reg B fair-lending posture disclosure (D-02/FAIR-01).
+
+    Pure prose, no data args — grep-testable. Discloses that the Lending Club
+    dataset has no protected-class fields (so a genuine disparate-impact test
+    is impossible), that no ECOA prohibited basis or redlining-adjacent proxy
+    is used as a model input, and that the four-fifths geographic check is an
+    illustrative GEOGRAPHY PROXY, not a true protected-class audit. Never
+    fabricates a protected-class figure.
+    """
+    heading = "## Fair-Lending & ECOA/Reg B Posture"
+
+    prohibited_bases = (
+        "The Equal Credit Opportunity Act (ECOA) and its implementing Regulation B prohibit "
+        "using race, color, religion, national origin, sex, marital status, age, or receipt of "
+        "public assistance as a basis for a credit decision."
+    )
+
+    core_disclosure = (
+        "The Lending Club public dataset contains no race, ethnicity, or sex fields, so a genuine "
+        "protected-class disparate-impact test is impossible on this data — we disclose this rather "
+        "than fabricate protected-class labels."
+    )
+
+    input_output_distinction = (
+        "None of the ECOA prohibited bases are used as model inputs; redlining-adjacent proxies "
+        "(zip_code, addr_state, emp_title) are excluded from the model and used only output-side."
+    )
+
+    four_fifths_caveat = (
+        "As an illustrative methodology, we apply the four-fifths (80%) rule to approval rates "
+        "across geographic segments (addr_state). This is a GEOGRAPHY PROXY, not a true "
+        "protected-class audit; a production audit would require real protected-class data "
+        "(e.g., BISG-style proxying), which is deliberately out of scope here."
+    )
+
+    return "\n\n".join(
+        [heading, prohibited_bases, core_disclosure, input_output_distinction, four_fifths_caveat]
+    )
