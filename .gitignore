@@ -1,6 +1,7 @@
 data/raw/
 data/interim/
 data/processed/*.parquet
+models/
 __pycache__/
 *.pyc
 .pytest_cache/
