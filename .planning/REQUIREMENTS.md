@@ -12,7 +12,7 @@ Requirements for initial release (34 total). Each maps to roadmap phases.
 - [ ] **DATA-01**: Load the Lending Club public dataset from a local raw file (never committed to git)
 - [ ] **DATA-02**: Define the default target as `bad = Charged Off | Default`, excluding right-censored statuses (Current, Issued, In Grace Period)
 - [ ] **DATA-03**: Restrict to a seasoned loan cohort so outcomes are actually resolved (avoid survivorship bias)
-- [ ] **DATA-04**: Build features from a documented **allowlist** of application-time-only fields (no post-origination or LC-decision fields like grade/int_rate/payment history)
+- [x] **DATA-04**: Build features from a documented **allowlist** of application-time-only fields (no post-origination or LC-decision fields like grade/int_rate/payment history)
 - [ ] **DATA-05**: Automated leakage test enforces the allowlist and flags any single feature with suspiciously high standalone AUC
 - [ ] **DATA-06**: Time-aware split by `issue_d` into train / calibration / validation / test slices (no random shuffle)
 
@@ -97,7 +97,7 @@ Which phases cover which requirements. Populated during roadmap creation.
 | DATA-01 | Phase 1 | Pending |
 | DATA-02 | Phase 1 | Pending |
 | DATA-03 | Phase 1 | Pending |
-| DATA-04 | Phase 1 | Pending |
+| DATA-04 | Phase 1 | Complete |
 | DATA-05 | Phase 1 | Pending |
 | DATA-06 | Phase 1 | Pending |
 | MODL-01 | Phase 2 | Pending |
