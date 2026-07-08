@@ -66,10 +66,12 @@ Plans:
   3. A documented ECOA/Reg B posture explicitly discloses that the Lending Club dataset has no protected-class fields
   4. A proxy/segment (state/region) approval-rate parity check is published, clearly caveated as illustrative — not a true protected-class audit
   5. Redlining-adjacent fields (zip, state, employer title) are verified absent from model inputs; fairness measurement is output-side only, never a model input
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 03-01: TBD
+- [ ] 03-01-PLAN.md — Evaluation metric core (AUC/KS/precision-recall/confusion/calibration/Brier) + business expected-loss framing (EVAL-01/02/03)
+- [ ] 03-02-PLAN.md — Fair-lending core: geographic four-fifths approval-rate parity + proxy-exclusion verification + ECOA/Reg B posture disclosure (FAIR-01/02/03)
+- [ ] 03-03-PLAN.md — Reporting orchestrator: metrics.json + EVALUATION.md + calibration/confusion/ROC-KS plots on the test slice (EVAL-04)
 
 ### Phase 4: Explainability Layer
 **Goal**: Every model decision exposes its drivers in plain, ECOA-aligned language.
