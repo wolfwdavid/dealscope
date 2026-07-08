@@ -58,13 +58,22 @@ def _filler_fields(n: int, bad_like: int) -> dict:
     """Generic numeric/proxy/leakage columns shared by every row, derived
     purely from the row index `n` and a 0/1 `bad_like` flag (the real `bad`
     label for core rows, or a synthetic stand-in for non-surviving rows)."""
-    fico_low = (650 if bad_like else 690) + (n % 9) * 7 - 20
-    dti = (22.0 if bad_like else 14.0) + (n % 11) * 1.5 - 7.0
+    # Deliberately mild bad_like offsets with wide jitter (jitter range >>
+    # class-mean gap) so fico/dti carry a realistic, non-separable signal
+    # (standalone AUC well under LEAKAGE_AUC_THRESHOLD) rather than an
+    # accidentally-perfect one — see plan 01-03 leakage-test deviation notes.
+    fico_low = (660 if bad_like else 680) + (n % 17) * 5 - 40
+    dti = (19.0 if bad_like else 17.0) + (n % 13) * 1.3 - 7.8
     loan_amnt = 3000 + (n * 421) % 33000
     grade_idx = min(n % 7, 6)
     int_rate = round(6.0 + grade_idx * 2.0 + (n % 5) * 0.3, 2)
     revol_util = None if n == 4 else float(10 + (n * 13) % 90)
-    emp_length = None if n == 7 else _EMP_LENGTHS[n % len(_EMP_LENGTHS)]
+    # (n // 2) % 6, not n % 6: len(_EMP_LENGTHS)==6 shares a factor of 2 with
+    # bad's period-2 cycle (n % 2), so a bare `n % 6` accidentally perfectly
+    # confounds emp_length with the target. Hopping every 2 rows (matching
+    # the coprime-period technique used for term/home/verif/purpose in
+    # `_core_rows`) balances each category evenly across bad==0/1.
+    emp_length = None if n == 7 else _EMP_LENGTHS[(n // 2) % len(_EMP_LENGTHS)]
 
     total_pymnt = round(loan_amnt * (1.15 if not bad_like else 0.35), 2)
     total_rec_prncp = round(loan_amnt * (1.0 if not bad_like else 0.30), 2)
@@ -77,7 +86,10 @@ def _filler_fields(n: int, bad_like: int) -> dict:
         "loan_amnt": loan_amnt,
         "annual_inc": 30000 + (n * 733) % 90000,
         "dti": round(dti, 2),
-        "delinq_2yrs": n % 4,
+        # (n // 2) % 4, not n % 4: 4 shares a factor of 2 with bad's
+        # period-2 cycle, so a bare `n % 4` accidentally perfectly
+        # confounds delinq_2yrs with the target (see emp_length note above).
+        "delinq_2yrs": (n // 2) % 4,
         "inq_last_6mths": n % 5,
         "open_acc": 4 + (n % 15),
         "pub_rec": n % 3,
