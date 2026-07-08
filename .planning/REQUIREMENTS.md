@@ -33,9 +33,9 @@ Requirements for initial release (34 total). Each maps to roadmap phases.
 
 ### Fair Lending
 
-- [ ] **FAIR-01**: Document ECOA / Reg B posture and explicitly disclose that Lending Club data has no protected-class fields
-- [ ] **FAIR-02**: Run a proxy/segment (state/region) approval-rate parity check, clearly caveated as illustrative — not a true protected-class audit
-- [ ] **FAIR-03**: Exclude redlining-adjacent proxies (zip, state, employer title) from model inputs; fairness analysis is output-side only
+- [x] **FAIR-01**: Document ECOA / Reg B posture and explicitly disclose that Lending Club data has no protected-class fields
+- [x] **FAIR-02**: Run a proxy/segment (state/region) approval-rate parity check, clearly caveated as illustrative — not a true protected-class audit
+- [x] **FAIR-03**: Exclude redlining-adjacent proxies (zip, state, employer title) from model inputs; fairness analysis is output-side only
 
 ### Explainability
 
@@ -109,9 +109,9 @@ Which phases cover which requirements. Populated during roadmap creation.
 | EVAL-02 | Phase 3 | Complete |
 | EVAL-03 | Phase 3 | Complete |
 | EVAL-04 | Phase 3 | Pending |
-| FAIR-01 | Phase 3 | Pending |
-| FAIR-02 | Phase 3 | Pending |
-| FAIR-03 | Phase 3 | Pending |
+| FAIR-01 | Phase 3 | Complete |
+| FAIR-02 | Phase 3 | Complete |
+| FAIR-03 | Phase 3 | Complete |
 | EXPL-01 | Phase 4 | Pending |
 | EXPL-02 | Phase 4 | Pending |
 | EXPL-03 | Phase 4 | Pending |
