@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-07-08T13:48:14.126Z"
+stopped_at: Completed 01-03-PLAN.md
+last_updated: "2026-07-08T13:59:28.841Z"
 progress:
   total_phases: 6
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
+  completed_plans: 3
 ---
 
 # Project State
@@ -48,6 +48,7 @@ Plan: 3 of 3
 *Updated after each plan completion*
 | Phase 01 P01 | 35min | 3 tasks | 14 files |
 | Phase 01 P02 | 12min | 2 tasks | 4 files |
+| Phase 01 P03 | 10min | 3 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -63,6 +64,9 @@ Recent decisions affecting current work:
 - [Phase 01]: Fixture includes the full EXCLUDED_LEAKAGE column list (16 cols) rather than a partial subset for an exhaustive drift-guard test
 - [Phase 01]: src/data/load.py drops rows with unparseable issue_d or null loan_status at load time; no feature-value imputation happens until Phase 2 preprocessing
 - [Phase 01]: matured-cohort maturity computed via vectorized Period arithmetic (issue_d.dt.to_period + months) rather than row-wise DateOffset, avoiding a pandas PerformanceWarning
+- [Phase 01]: select_features() enforces FEATURE_ALLOWLIST by explicit .loc construction (structurally impossible for a disallowed column to reach X_model), carving PROXY_COLS into a separate never-modeled frame
+- [Phase 01]: time_aware_split() produces 4 strictly chronological slices via stable sort + integer row-index cuts on SPLIT_FRACTIONS; never random shuffle
+- [Phase 01]: Leakage test (DATA-05) uses add-k (k=10) smoothed target encoding for categorical standalone-AUC scoring; fixed two accidental fixture confounds (emp_length, delinq_2yrs) it surfaced rather than loosening LEAKAGE_AUC_THRESHOLD
 
 ### Pending Todos
 
@@ -75,6 +79,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-08T13:48:14.120Z
-Stopped at: Completed 01-02-PLAN.md
+Last session: 2026-07-08T13:59:28.834Z
+Stopped at: Completed 01-03-PLAN.md
 Resume file: None

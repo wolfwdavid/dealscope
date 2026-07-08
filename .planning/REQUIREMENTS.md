@@ -13,8 +13,8 @@ Requirements for initial release (34 total). Each maps to roadmap phases.
 - [x] **DATA-02**: Define the default target as `bad = Charged Off | Default`, excluding right-censored statuses (Current, Issued, In Grace Period)
 - [x] **DATA-03**: Restrict to a seasoned loan cohort so outcomes are actually resolved (avoid survivorship bias)
 - [x] **DATA-04**: Build features from a documented **allowlist** of application-time-only fields (no post-origination or LC-decision fields like grade/int_rate/payment history)
-- [ ] **DATA-05**: Automated leakage test enforces the allowlist and flags any single feature with suspiciously high standalone AUC
-- [ ] **DATA-06**: Time-aware split by `issue_d` into train / calibration / validation / test slices (no random shuffle)
+- [x] **DATA-05**: Automated leakage test enforces the allowlist and flags any single feature with suspiciously high standalone AUC
+- [x] **DATA-06**: Time-aware split by `issue_d` into train / calibration / validation / test slices (no random shuffle)
 
 ### Modeling
 
@@ -98,8 +98,8 @@ Which phases cover which requirements. Populated during roadmap creation.
 | DATA-02 | Phase 1 | Complete |
 | DATA-03 | Phase 1 | Complete |
 | DATA-04 | Phase 1 | Complete |
-| DATA-05 | Phase 1 | Pending |
-| DATA-06 | Phase 1 | Pending |
+| DATA-05 | Phase 1 | Complete |
+| DATA-06 | Phase 1 | Complete |
 | MODL-01 | Phase 2 | Pending |
 | MODL-02 | Phase 2 | Pending |
 | MODL-03 | Phase 2 | Pending |
