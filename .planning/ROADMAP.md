@@ -48,10 +48,13 @@ Plans:
   3. Monotonic constraints are applied where domain logic requires (e.g., higher DTI never lowers risk) and are verifiable on the trained model
   4. A tunable, documented threshold converts the calibrated risk score into an approve/decline decision
   5. One serialized artifact bundle (`pipeline + calibrator + metadata`) is produced and loadable standalone for serving
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 02-01: TBD
+- [ ] 02-01-PLAN.md — Config modeling constants + ColumnTransformer preprocessor (numeric impute, credit-age, one-hot; named output) (MODL-01/03)
+- [ ] 02-02-PLAN.md — XGBoost training: monotone constraints + scale_pos_weight + validation-slice hyperparameter search (MODL-01/03)
+- [ ] 02-03-PLAN.md — CalibratedClassifierCV(cv="prefit") calibration + cost-based expected-loss threshold (MODL-02/04)
+- [ ] 02-04-PLAN.md — Single {pipeline, calibrator, metadata} artifact bundle + end-to-end orchestrator (MODL-05)
 
 ### Phase 3: Evaluation & Fair-Lending Documentation
 **Goal**: Model quality and fair-lending posture are measured, documented, and machine-readable.
@@ -120,7 +123,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Data Foundation & Leakage-Safe Feature Engineering | 0/3 | Not started | - |
-| 2. Model Training & Calibration | 0/TBD | Not started | - |
+| 2. Model Training & Calibration | 0/4 | Not started | - |
 | 3. Evaluation & Fair-Lending Documentation | 0/TBD | Not started | - |
 | 4. Explainability Layer | 0/TBD | Not started | - |
 | 5. Gradio Demo & HuggingFace Deployment | 0/TBD | Not started | - |
