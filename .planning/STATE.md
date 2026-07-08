@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-07-08T17:09:05.501Z"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-07-08T17:14:50.151Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 7
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-07-08)
 ## Current Position
 
 Phase: 02 (model-training-calibration) — EXECUTING
-Plan: 2 of 4
+Plan: 3 of 4
 
 ## Performance Metrics
 
@@ -50,6 +50,7 @@ Plan: 2 of 4
 | Phase 01 P02 | 12min | 2 tasks | 4 files |
 | Phase 01 P03 | 10min | 3 tasks | 6 files |
 | Phase 02 P01 | 9 | 2 tasks | 4 files |
+| Phase 02 P02 | 5 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,9 @@ Recent decisions affecting current work:
 - [Phase 02]: Cast categorical columns from pandas nullable string dtype to numpy object dtype (na_value=np.nan) before SimpleImputer to avoid pd.NA TypeError
 - [Phase 02]: No StandardScaler in the preprocessor: XGBoost is scale-invariant and unscaled values keep SHAP interpretable in original units
 - [Phase 02]: credit_history_years computed relative to fixed DATA_SNAPSHOT anchor for train/serve determinism
+- [Phase 02]: Added a sanitize Pipeline step to strip XGBoost-forbidden characters ([, ], <) from one-hot column names, discovered via emp_length's '< 1 year' category
+- [Phase 02]: Hyperparameter search uses a hand-rolled itertools.product grid loop scored on the validation slice only, not GridSearchCV
+- [Phase 02]: monotone_constraints applied as a dict keyed by original feature name, robust to one-hot width
 
 ### Pending Todos
 
@@ -83,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-08T17:09:05.496Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-07-08T17:14:50.144Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
