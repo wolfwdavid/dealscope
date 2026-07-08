@@ -31,10 +31,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The feature set is built from a documented allowlist file containing only application-time-only fields (no post-origination or LC-decision fields like grade/int_rate/payment history)
   4. An automated leakage test fails the build if a disallowed feature is present or any single feature shows a suspiciously high standalone AUC
   5. Train/calibration/validation/test slices are produced by a time-aware split on `issue_d`, never a random shuffle
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: TBD
+- [ ] 01-01-PLAN.md — Repo scaffolding, config allowlist manifest & synthetic LC fixture (DATA-04)
+- [ ] 01-02-PLAN.md — Raw loader with file-missing guard, target definition & matured-cohort filter (DATA-01/02/03)
+- [ ] 01-03-PLAN.md — Allowlist feature selection, time-aware issue_d split & leakage test (DATA-04/05/06)
 
 ### Phase 2: Model Training & Calibration
 **Goal**: A single trained, calibrated probability-of-default model artifact exists as the sole train→serve contract.
@@ -117,7 +119,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data Foundation & Leakage-Safe Feature Engineering | 0/TBD | Not started | - |
+| 1. Data Foundation & Leakage-Safe Feature Engineering | 0/3 | Not started | - |
 | 2. Model Training & Calibration | 0/TBD | Not started | - |
 | 3. Evaluation & Fair-Lending Documentation | 0/TBD | Not started | - |
 | 4. Explainability Layer | 0/TBD | Not started | - |
