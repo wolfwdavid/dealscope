@@ -26,9 +26,9 @@ Requirements for initial release (34 total). Each maps to roadmap phases.
 
 ### Evaluation
 
-- [ ] **EVAL-01**: Report AUC, KS statistic, precision/recall at the chosen threshold, and a confusion matrix
-- [ ] **EVAL-02**: Report probability calibration (calibration curve + Brier score)
-- [ ] **EVAL-03**: Frame results in business terms (expected loss / cost of false approve vs. false decline)
+- [x] **EVAL-01**: Report AUC, KS statistic, precision/recall at the chosen threshold, and a confusion matrix
+- [x] **EVAL-02**: Report probability calibration (calibration curve + Brier score)
+- [x] **EVAL-03**: Frame results in business terms (expected loss / cost of false approve vs. false decline)
 - [ ] **EVAL-04**: Write all metrics to a machine-readable `metrics.json` consumed by the README and demo
 
 ### Fair Lending
@@ -105,9 +105,9 @@ Which phases cover which requirements. Populated during roadmap creation.
 | MODL-03 | Phase 2 | Complete |
 | MODL-04 | Phase 2 | Complete |
 | MODL-05 | Phase 2 | Complete |
-| EVAL-01 | Phase 3 | Pending |
-| EVAL-02 | Phase 3 | Pending |
-| EVAL-03 | Phase 3 | Pending |
+| EVAL-01 | Phase 3 | Complete |
+| EVAL-02 | Phase 3 | Complete |
+| EVAL-03 | Phase 3 | Complete |
 | EVAL-04 | Phase 3 | Pending |
 | FAIR-01 | Phase 3 | Pending |
 | FAIR-02 | Phase 3 | Pending |
