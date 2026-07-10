@@ -82,10 +82,11 @@ Plans:
   2. Any individual applicant's prediction has a per-decision SHAP explanation showing the top drivers
   3. A reason-code dictionary maps raw features to plain-language ECOA-style adverse-action categories
   4. A declined applicant produces an adverse-action-notice preview listing the top reasons in that plain language
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
+- [ ] 04-01-PLAN.md — Reason-code dictionary (all 18 features) + SHAP TreeExplainer engine on the raw booster with one-hot-to-parent aggregation and global importance (EXPL-01/03)
+- [ ] 04-02-PLAN.md — Per-decision explain_decision() contract + adverse-action-notice preview with up-to-4 deduped plain-language reasons (EXPL-02/04)
 
 ### Phase 5: Gradio Demo & HuggingFace Deployment
 **Goal**: A live, interactive demo lets anyone enter deal parameters and see an explainable, defensible decision, built locally and ready to push to HuggingFace.
