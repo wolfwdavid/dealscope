@@ -98,10 +98,12 @@ Plans:
   3. The result view includes a per-decision SHAP visual (waterfall/force) plus plain-language top reasons
   4. Three pre-loaded example applicants (clear approve, clear decline, borderline) load with one click to de-risk the live demo
   5. The app and the test suite call one shared serving function (`inference.score()`) with no reimplemented preprocessing, and the HF Space config (README YAML pinning python_version/sdk_version, split runtime vs. dev requirements) is complete and ready to push
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 05-01: TBD
+- [ ] 05-01-PLAN.md — Serve-time credit-history anchor, provenance metadata & committed placeholder artifact (DEMO-05)
+- [ ] 05-02-PLAN.md — inference.score() serving choke-point, SHAP waterfall PNG renderer & three verified example applicants (DEMO-03/04/05)
+- [ ] 05-03-PLAN.md — Gradio Blocks app with plain-language form + HF Space config with split requirements (DEMO-01/02/06)
 
 ### Phase 6: Repo Polish, Tests, CI & Documentation
 **Goal**: The repository reads as professionally engineered, reproducible, and honest about its scope and limits.
