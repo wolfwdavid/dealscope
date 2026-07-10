@@ -55,6 +55,35 @@ def test_shipped_placeholder_artifact_loads():
     assert isinstance(threshold, float) and 0.0 < threshold < 1.0
 
 
+def test_shipped_placeholder_calibration_not_inverted():
+    """Regression for the inverted-calibration defect (05-02): the SHIPPED
+    placeholder's calibrated P(bad) must move WITH the raw booster score —
+    raising fico (monotone -1 constraint) must strictly lower the displayed
+    probability, or the demo score contradicts every SHAP direction."""
+    import pandas as pd
+
+    bundle = load_artifact(config.PLACEHOLDER_ARTIFACT_PATH)
+    feats = list(bundle["metadata"]["feature_list"])
+    base = {
+        "loan_amnt": 18000, "annual_inc": 62000, "dti": 18.0, "delinq_2yrs": 1,
+        "inq_last_6mths": 2, "open_acc": 11, "pub_rec": 0, "revol_bal": 15000,
+        "revol_util": 55.0, "total_acc": 18, "term": "36 months",
+        "purpose": "debt_consolidation", "emp_length": "3 years",
+        "home_ownership": "RENT", "verification_status": "Verified",
+        "earliest_cr_line": "Mar-2010",
+    }
+    low_fico = {**base, "fico_range_low": 630, "fico_range_high": 634}
+    high_fico = {**base, "fico_range_low": 760, "fico_range_high": 764}
+    frame = pd.DataFrame(
+        [[p[f] for f in feats] for p in (low_fico, high_fico)], columns=feats
+    )
+    p = bundle["calibrator"].predict_proba(frame)[:, 1]
+    assert p[0] > p[1], (
+        f"calibrated P(bad) must fall as fico rises: low-fico={p[0]:.4f} "
+        f"high-fico={p[1]:.4f} — inverted calibration map in the shipped placeholder"
+    )
+
+
 def test_gitignore_placeholder_exception():
     root = config.PROJECT_ROOT
     ignored = subprocess.run(

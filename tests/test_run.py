@@ -27,8 +27,20 @@ def _clean_fixture():
     return clean(_normalize(make_synthetic_lc()))
 
 
+# The TINY model's raw score is anti-correlated with the labels on the
+# fixture's ~7-row chronological calibration slice, so the default
+# calibration_slices fit an INVERTED sigmoid map that save_artifact refuses
+# to ship (see test_inverted_calibration_fails_loud). These plumbing/metadata
+# tests use the train+calibration union — a valid calibration config on this
+# fixture — because they prove the orchestration contract, not slice
+# provenance (same rationale as tests/test_calibrate.py's _calibration_xy).
+_FIXTURE_CAL_SLICES = ("train", "calibration")
+
+
 def test_build_full_artifact_end_to_end_save_load_predict(tmp_path):
-    pipeline, calibrator, meta = build_full_artifact(_clean_fixture(), search_space=TINY)
+    pipeline, calibrator, meta = build_full_artifact(
+        _clean_fixture(), search_space=TINY, calibration_slices=_FIXTURE_CAL_SLICES
+    )
 
     path = save_artifact(pipeline, calibrator, meta, path=tmp_path / "pipeline.joblib")
     bundle = load_artifact(path)
@@ -45,13 +57,39 @@ def test_build_full_artifact_end_to_end_save_load_predict(tmp_path):
 
 
 def test_metadata_contract_defaults_and_vintages():
-    pipeline, calibrator, meta = build_full_artifact(_clean_fixture(), search_space=TINY)
+    pipeline, calibrator, meta = build_full_artifact(
+        _clean_fixture(), search_space=TINY, calibration_slices=_FIXTURE_CAL_SLICES
+    )
 
     assert 0.0 < meta["threshold"] < 1.0
     assert meta["cost_assumptions"]["lgd"] == config.DEFAULT_LGD
     assert meta["cost_assumptions"]["margin"] == config.DEFAULT_MARGIN
     assert isinstance(meta["chosen_params"], dict) and len(meta["chosen_params"]) > 0
     assert meta["train_vintages"]["min"] <= meta["train_vintages"]["max"]
+
+
+def test_inverted_calibration_fails_loud(tmp_path):
+    """Regression for the inverted-placeholder-calibration defect (05-02):
+    Platt scaling fit on the TINY model's anti-correlated ~7-row calibration
+    slice produces a DECREASING probability map (fitted slope a_ >= 0) —
+    riskier raw score, lower displayed P(bad). save_artifact (the sole
+    crossing point into serving) must refuse to ship that instead of
+    silently reversing every SHAP direction and monotone constraint
+    downstream."""
+    import pytest
+
+    pipeline, calibrator, meta = build_full_artifact(_clean_fixture(), search_space=TINY)
+    with pytest.raises(ValueError, match="[Ii]nverted"):
+        save_artifact(pipeline, calibrator, meta, path=tmp_path / "inverted.joblib")
+
+
+def test_calibration_slices_restricted_to_train_and_calibration():
+    import pytest
+
+    with pytest.raises(ValueError, match="validation"):
+        build_full_artifact(
+            _clean_fixture(), search_space=TINY, calibration_slices=("validation",)
+        )
 
 
 def test_run_module_does_not_reference_test_slice():

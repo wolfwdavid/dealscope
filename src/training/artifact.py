@@ -78,8 +78,39 @@ def build_metadata(
     }
 
 
+def _assert_calibrator_not_inverted(calibrator):
+    """Refuse to ship a calibrator whose sigmoid map is not increasing.
+
+    sklearn's Platt scaling predicts `expit(-(a_ * raw + b_))`, which is an
+    INCREASING map of the raw booster score iff `a_ < 0`. On a tiny or
+    anti-correlated calibration set the fit can produce `a_ >= 0`: a flat or
+    INVERTED map where a riskier raw score yields a LOWER displayed P(bad) —
+    silently reversing the model's ranking, the monotone constraints, and
+    every SHAP direction downstream. Since save_artifact is the sole
+    crossing point into the serving world, semantic corruption is rejected
+    HERE, loudly, before it can ship (found via the 05-02 placeholder, whose
+    ~7-row calibration slice fit a_=+0.70). Isotonic calibrators are
+    increasing by construction and carry no `a_`, so they pass through.
+    """
+    for cc in getattr(calibrator, "calibrated_classifiers_", []):
+        for cal in getattr(cc, "calibrators", []):
+            a = getattr(cal, "a_", None)
+            if a is not None and float(a) >= 0:
+                raise ValueError(
+                    f"Inverted/flat sigmoid calibration map (fitted slope a_={float(a):.4f} "
+                    ">= 0): higher raw booster score would not increase calibrated "
+                    "P(bad). The calibration data is too small or anti-correlated "
+                    "with the labels — refusing to save this artifact. Use more "
+                    "calibration rows (see build_full_artifact's calibration_slices)."
+                )
+
+
 def save_artifact(pipeline, calibrator, metadata, path=None):
     """Serialize the ONE bundle dict via joblib.
+
+    Validates the calibrator before writing (see
+    `_assert_calibrator_not_inverted`) — a semantically corrupt calibration
+    map must never cross into the serving world.
 
     Parameters
     ----------
@@ -101,6 +132,7 @@ def save_artifact(pipeline, calibrator, metadata, path=None):
     Path
         The path the bundle was written to.
     """
+    _assert_calibrator_not_inverted(calibrator)
     path = Path(path) if path is not None else config.ARTIFACT_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump({"pipeline": pipeline, "calibrator": calibrator, "metadata": metadata}, path)

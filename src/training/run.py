@@ -16,12 +16,19 @@ this module (loads `data/raw/accepted_2007_to_2018Q4.csv`, raises
 real CSV being present on disk.
 """
 
+import numpy as np
+import pandas as pd
+
 from src import config
 from src.training.artifact import build_metadata, save_artifact
 from src.training.calibrate import calibrate
 from src.training.split import time_aware_split
 from src.training.threshold import expected_loss_threshold
 from src.training.train import train_model
+
+# Slices a calibrator may legally be fit on. The validation slice is reserved
+# for threshold selection and the TEST slice is untouchable (Phase 3 owns it).
+_CALIBRATABLE_SLICES = frozenset({"train", "calibration"})
 
 
 def _train_vintages(clean_df):
@@ -39,6 +46,7 @@ def build_full_artifact(
     lgd=None,
     margin=None,
     provenance="real-data (Lending Club CSV)",
+    calibration_slices=("calibration",),
 ):
     """Train -> calibrate (on calibration slice) -> threshold (on validation
     slice) -> metadata. Returns (pipeline, calibrator, metadata).
@@ -61,16 +69,35 @@ def build_full_artifact(
         Passed through to `build_metadata` so the artifact self-identifies
         what it was trained on (D-03). Default is the real-data label; the
         placeholder builder (`src.training.build_placeholder`) overrides it.
+    calibration_slices:
+        Which slices the calibrator is fit on. Default `("calibration",)` —
+        the held-out Phase 1 calibration slice, the correct choice for the
+        real-data retrain. The fixture-trained placeholder passes
+        `("train", "calibration")` because its chronological calibration
+        slice is ~7 rows and can be anti-correlated with the raw score,
+        which fits an INVERTED sigmoid map (rejected at ship time by
+        `src.training.artifact.save_artifact`). Only "train" and
+        "calibration" are allowed: validation is reserved for threshold
+        selection and the final evaluation slice is untouchable (Phase 3
+        owns it).
 
     Returns
     -------
     (pipeline, calibrator, metadata)
     """
+    invalid = set(calibration_slices) - _CALIBRATABLE_SLICES
+    if invalid:
+        raise ValueError(
+            f"calibration_slices may only draw from {sorted(_CALIBRATABLE_SLICES)}, "
+            f"got invalid slice name(s): {sorted(invalid)}"
+        )
+
     res = train_model(clean_df, search_space=search_space)
     pipeline = res["pipeline"]
     slices = res["slices_xy"]
 
-    X_cal, y_cal = slices["calibration"]
+    X_cal = pd.concat([slices[name][0] for name in calibration_slices])
+    y_cal = np.concatenate([np.asarray(slices[name][1]) for name in calibration_slices])
     calibrator = calibrate(pipeline, X_cal, y_cal, method=method)
 
     X_val, y_val = slices["validation"]

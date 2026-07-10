@@ -33,10 +33,18 @@ def build(path=None):
     Defaults to `config.PLACEHOLDER_ARTIFACT_PATH` (models/placeholder.joblib).
     """
     clean_df = clean(_normalize(make_synthetic_lc()))
+    # calibration_slices=("train", "calibration"): the fixture's chronological
+    # calibration slice is ~7 rows (6 bad / 1 good) and the raw score is
+    # anti-correlated with the labels there, so Platt scaling fits an INVERTED
+    # probability map (build_full_artifact would fail loud on it). Folding the
+    # well-ranked train slice in yields a proper increasing calibration map.
+    # Acceptable for the placeholder ONLY (a demo model, labeled as such);
+    # the real retrain keeps the held-out calibration slice default.
     pipeline, calibrator, meta = build_full_artifact(
         clean_df,
         search_space=PLACEHOLDER_SEARCH_SPACE,
         provenance=PLACEHOLDER_PROVENANCE,
+        calibration_slices=("train", "calibration"),
     )
     return save_artifact(pipeline, calibrator, meta, path=path or config.PLACEHOLDER_ARTIFACT_PATH)
 

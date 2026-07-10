@@ -66,10 +66,22 @@ def _calibration_xy(result):
 
 def _build_bundle():
     """Train + calibrate + threshold + metadata, returning everything a test
-    might need without re-deriving it."""
+    might need without re-deriving it.
+
+    Calibrates on the train+calibration union: the TINY model's raw score is
+    anti-correlated with the labels on the bare ~7-row calibration slice, so
+    Platt scaling there fits an INVERTED map that `save_artifact` now refuses
+    to ship (05-02 guard). These tests prove the save/load round-trip
+    contract, not calibration-slice provenance, so they need a bundle that
+    is legal to save."""
+    import pandas as pd
+
     r = _fit_tiny_model()
     base = r["pipeline"]
-    X_cal, y_cal = _calibration_xy(r)
+    X_cal_slice, y_cal_slice = _calibration_xy(r)
+    X_tr, y_tr = r["slices_xy"]["train"]
+    X_cal = pd.concat([X_tr, X_cal_slice], axis=0)
+    y_cal = np.concatenate([np.asarray(y_tr), np.asarray(y_cal_slice)])
     calibrator = calibrate(base, X_cal, y_cal)
 
     X_val, y_val = r["slices_xy"]["validation"]
