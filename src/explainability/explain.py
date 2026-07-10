@@ -99,8 +99,13 @@ def aggregate_shap(
     return grouped.reindex(columns=list(config.FEATURE_ALLOWLIST), fill_value=0.0)
 
 
-def explain_decision(applicant: pd.DataFrame, bundle: dict, top_n: int = 4) -> dict:
+def explain_decision(
+    applicant: pd.DataFrame, bundle: dict, top_n: int = 4, explainer=None
+) -> dict:
     """Per-applicant score + decision + mapped SHAP drivers (EXPL-02).
+
+    explainer: optional pre-built TreeExplainer (Phase 5 memoizes one at
+    process start; per-request rebuilds are wasteful).
 
     FROZEN CONTRACT — Phase 5's Gradio demo consumes this dict verbatim; do
     not add, remove, or rename keys without updating that consumer:
@@ -164,7 +169,7 @@ def explain_decision(applicant: pd.DataFrame, bundle: dict, top_n: int = 4) -> d
     # Attribution: raw booster SHAP on the preprocessed matrix (D-03),
     # aggregated back to the 18 original feature names (D-04).
     X_trans = preprocess_for_shap(pipeline, applicant)
-    explainer = build_explainer(pipeline)
+    explainer = explainer if explainer is not None else build_explainer(pipeline)
     sv = np.asarray(explainer.shap_values(X_trans))
     base_value = float(np.ravel(explainer.expected_value)[0])
     agg = aggregate_shap(sv, list(X_trans.columns), feature_group_map(pipeline))
