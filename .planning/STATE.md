@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-07-10T13:25:44.675Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-07-10T13:34:13.905Z"
 progress:
   total_phases: 6
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 12
-  completed_plans: 11
+  completed_plans: 12
 ---
 
 # Project State
@@ -57,6 +57,7 @@ Plan: 2 of 2 (04-01 complete)
 | Phase 03 P02 | 6 | 2 tasks | 3 files |
 | Phase 03 P03 | 38 | 2 tasks | 5 files |
 | Phase 04 P01 | 6 | 2 tasks | 5 files |
+| Phase 04 P02 | 8 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -96,6 +97,8 @@ Recent decisions affecting current work:
 - [Phase 04]: TreeExplainer built on the raw booster via get_booster() with explicit feature_perturbation=tree_path_dependent (no background data, pinned algorithm; shap#899)
 - [Phase 04]: One-hot SHAP contributions aggregated to parent features via fitted encoder categories_ + shared _XGB_FORBIDDEN_CHARS sanitize regex, never by underscore-splitting; aggregate_shap fails loud on unmapped columns
 - [Phase 04]: REASON_CODES is the single source of adverse-action wording (18/18 allowlist coverage, non-causal language, fail-loud lookup)
+- [Phase 04]: explain_decision returns the frozen {score, threshold, decision, base_value, drivers, top_reasons} contract; top_reasons computed for every decision — the notice layer is the sole decline gate
+- [Phase 04]: adverse_action_notice dedups repeated reason categories from the full drivers pool (fico low/high -> one 'Credit score too low' slot, highest magnitude kept) before the up-to-4 cap
 
 ### Pending Todos
 
@@ -108,6 +111,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-10T13:25:44.669Z
-Stopped at: Completed 04-01-PLAN.md
+Last session: 2026-07-10T13:34:13.900Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None
