@@ -50,7 +50,7 @@ Requirements for initial release (34 total). Each maps to roadmap phases.
 - [ ] **DEMO-02**: Live output: risk score + approve/decline verdict on submit
 - [ ] **DEMO-03**: Per-decision SHAP visual (waterfall/force) plus plain-language top reasons in the UI
 - [ ] **DEMO-04**: Pre-loaded example applicants (clear approve, clear decline, borderline) to de-risk the live demo
-- [ ] **DEMO-05**: Single serving choke-point (`inference.score()`) shared by the app and tests — no reimplemented preprocessing
+- [x] **DEMO-05**: Single serving choke-point (`inference.score()`) shared by the app and tests — no reimplemented preprocessing
 - [ ] **DEMO-06**: HF Space config (README YAML pinning python_version/sdk_version; split runtime vs. dev requirements) — built locally, ready to push
 
 ### Repository & Rigor
@@ -120,7 +120,7 @@ Which phases cover which requirements. Populated during roadmap creation.
 | DEMO-02 | Phase 5 | Pending |
 | DEMO-03 | Phase 5 | Pending |
 | DEMO-04 | Phase 5 | Pending |
-| DEMO-05 | Phase 5 | Pending |
+| DEMO-05 | Phase 5 | Complete |
 | DEMO-06 | Phase 5 | Pending |
 | REPO-01 | Phase 6 | Pending |
 | REPO-02 | Phase 6 | Pending |

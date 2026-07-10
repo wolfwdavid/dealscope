@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-07-10T13:38:37.980Z"
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-07-10T14:16:33.589Z"
 progress:
   total_phases: 6
   completed_phases: 4
-  total_plans: 12
-  completed_plans: 12
+  total_plans: 15
+  completed_plans: 13
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-07-08)
 ## Current Position
 
 Phase: 05 (gradio-demo-huggingface-deployment) — EXECUTING
-Plan: 1 of ?
+Plan: 2 of 3
 
 ## Performance Metrics
 
@@ -58,6 +58,7 @@ Plan: 1 of ?
 | Phase 03 P03 | 38 | 2 tasks | 5 files |
 | Phase 04 P01 | 6 | 2 tasks | 5 files |
 | Phase 04 P02 | 8 | 2 tasks | 4 files |
+| Phase 05 P01 | 7 | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -99,6 +100,9 @@ Recent decisions affecting current work:
 - [Phase 04]: REASON_CODES is the single source of adverse-action wording (18/18 allowlist coverage, non-causal language, fail-loud lookup)
 - [Phase 04]: explain_decision returns the frozen {score, threshold, decision, base_value, drivers, top_reasons} contract; top_reasons computed for every decision — the notice layer is the sole decline gate
 - [Phase 04]: adverse_action_notice dedups repeated reason categories from the full drivers pool (fico low/high -> one 'Credit score too low' slot, highest magnitude kept) before the up-to-4 cap
+- [Phase 05]: set_serving_anchor re-anchors the FITTED pipeline's age FunctionTransformer via kw_args mutation — instance-scoped serve-time application-date anchoring, training keeps the fixed snapshot (D-02)
+- [Phase 05]: Committed models/placeholder.joblib via models/* + !models/placeholder.joblib gitignore negation; artifact metadata carries a provenance label (placeholder vs real-data) (D-03)
+- [Phase 05]: Replaced feature_names_out lambda with module-level named function — fitted pipelines now joblib-pickle under plain python (latent bug in the retrain path)
 
 ### Pending Todos
 
@@ -111,6 +115,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-10T13:34:13.900Z
-Stopped at: Completed 04-02-PLAN.md
+Last session: 2026-07-10T14:16:33.584Z
+Stopped at: Completed 05-01-PLAN.md
 Resume file: None

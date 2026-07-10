@@ -101,7 +101,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — Serve-time credit-history anchor, provenance metadata & committed placeholder artifact (DEMO-05)
+- [x] 05-01-PLAN.md — Serve-time credit-history anchor, provenance metadata & committed placeholder artifact (DEMO-05)
 - [ ] 05-02-PLAN.md — inference.score() serving choke-point, SHAP waterfall PNG renderer & three verified example applicants (DEMO-03/04/05)
 - [ ] 05-03-PLAN.md — Gradio Blocks app with plain-language form + HF Space config with split requirements (DEMO-01/02/06)
 
