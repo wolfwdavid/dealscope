@@ -26,10 +26,12 @@ from src.data.load import _normalize
 from src.explainability.explain import (
     aggregate_shap,
     build_explainer,
+    explain_decision,
     feature_group_map,
     global_importance,
     preprocess_for_shap,
 )
+from src.explainability.reason_codes import REASON_CODES
 from src.training.run import build_full_artifact
 from src.training.train import split_xy
 from tests.fixtures.synthetic_lc import make_synthetic_lc
@@ -115,3 +117,98 @@ def test_global_importance_single_row_degenerate_input(bundle, X_train):
     result = global_importance(pipeline, X_train.head(1))
     assert result["n_rows"] == 1
     assert len(result["importances"]) == 18
+
+
+# --- explain_decision (EXPL-02, D-01, D-03, D-04) -------------------------
+
+
+def _bundle_dict(bundle, threshold=None):
+    """Assemble the {pipeline, calibrator, metadata} bundle dict that
+    explain_decision consumes (same shape as artifact.load_artifact),
+    optionally forcing a deterministic threshold (plan 04-02 pattern)."""
+    pipeline, calibrator, meta = bundle
+    metadata = meta if threshold is None else {**meta, "threshold": threshold}
+    return {"pipeline": pipeline, "calibrator": calibrator, "metadata": metadata}
+
+
+def test_explain_decision_frozen_return_shape(bundle, X_train):
+    """Test 1: EXACT key set, score in [0,1], decision follows the single
+    `score <= threshold` rule from src/training/threshold.py."""
+    result = explain_decision(X_train.head(1), _bundle_dict(bundle))
+
+    assert set(result.keys()) == {
+        "score",
+        "threshold",
+        "decision",
+        "base_value",
+        "drivers",
+        "top_reasons",
+    }
+    assert isinstance(result["score"], float)
+    assert 0.0 <= result["score"] <= 1.0
+    assert result["decision"] in {"approve", "decline"}
+    expected = "approve" if result["score"] <= result["threshold"] else "decline"
+    assert result["decision"] == expected
+
+
+def test_explain_decision_score_is_calibrated_probability(bundle, X_train):
+    """Test 2: score is the CALIBRATED probability (D-03), never the raw
+    booster sigmoid."""
+    _pipeline, calibrator, _meta = bundle
+    applicant = X_train.head(1)
+
+    result = explain_decision(applicant, _bundle_dict(bundle))
+
+    assert result["score"] == float(calibrator.predict_proba(applicant)[:, 1][0])
+
+
+def test_explain_decision_drivers_cover_all_18_sorted_by_magnitude(bundle, X_train):
+    """Test 3: drivers = all 18 originals, sorted by |shap| desc, with the
+    non-causal direction convention (positive SHAP == increases_risk)."""
+    result = explain_decision(X_train.head(1), _bundle_dict(bundle))
+    drivers = result["drivers"]
+
+    assert len(drivers) == 18
+    assert {d["feature"] for d in drivers} == set(config.FEATURE_ALLOWLIST)
+    for d in drivers:
+        assert set(d.keys()) == {"feature", "shap_value", "direction"}
+        assert d["direction"] == (
+            "increases_risk" if d["shap_value"] > 0 else "decreases_risk"
+        )
+    magnitudes = [abs(d["shap_value"]) for d in drivers]
+    assert magnitudes == sorted(magnitudes, reverse=True)
+
+
+def test_explain_decision_top_reasons_adverse_top4_with_reason_codes(bundle, X_train):
+    """Test 4 (D-01): top_reasons = up to 4 positive-SHAP (toward-decline)
+    drivers, sorted desc, each carrying its REASON_CODES label."""
+    result = explain_decision(X_train.head(1), _bundle_dict(bundle))
+    top = result["top_reasons"]
+
+    assert len(top) <= 4
+    for entry in top:
+        assert entry["shap_value"] > 0
+        assert entry["direction"] == "increases_risk"
+        assert entry["reason_code"] == REASON_CODES[entry["feature"]]
+    values = [e["shap_value"] for e in top]
+    assert values == sorted(values, reverse=True)
+
+    adverse = sorted(
+        (d for d in result["drivers"] if d["shap_value"] > 0),
+        key=lambda d: d["shap_value"],
+        reverse=True,
+    )
+    assert [e["feature"] for e in top] == [d["feature"] for d in adverse[:4]]
+
+
+def test_explain_decision_guards_multirow_and_forced_approve(bundle, X_train):
+    """Test 5: multi-row input raises ValueError; a forced-approve bundle
+    (threshold=1.0) still returns top_reasons — the NOTICE layer gates on
+    decline, not the explanation layer."""
+    with pytest.raises(ValueError):
+        explain_decision(X_train.head(2), _bundle_dict(bundle))
+
+    result = explain_decision(X_train.head(1), _bundle_dict(bundle, threshold=1.0))
+    assert result["decision"] == "approve"
+    assert "top_reasons" in result
+    assert isinstance(result["top_reasons"], list)
