@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-07-10T14:16:33.589Z"
+stopped_at: Completed 05-02-PLAN.md
+last_updated: "2026-07-10T14:39:52.266Z"
 progress:
   total_phases: 6
   completed_phases: 4
   total_plans: 15
-  completed_plans: 13
+  completed_plans: 14
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-07-08)
 ## Current Position
 
 Phase: 05 (gradio-demo-huggingface-deployment) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 
 ## Performance Metrics
 
@@ -59,6 +59,7 @@ Plan: 2 of 3
 | Phase 04 P01 | 6 | 2 tasks | 5 files |
 | Phase 04 P02 | 8 | 2 tasks | 4 files |
 | Phase 05 P01 | 7 | 2 tasks | 9 files |
+| Phase 05 P02 | 32min | 3 tasks | 15 files |
 
 ## Accumulated Context
 
@@ -103,6 +104,10 @@ Recent decisions affecting current work:
 - [Phase 05]: set_serving_anchor re-anchors the FITTED pipeline's age FunctionTransformer via kw_args mutation — instance-scoped serve-time application-date anchoring, training keeps the fixed snapshot (D-02)
 - [Phase 05]: Committed models/placeholder.joblib via models/* + !models/placeholder.joblib gitignore negation; artifact metadata carries a provenance label (placeholder vs real-data) (D-03)
 - [Phase 05]: Replaced feature_names_out lambda with module-level named function — fitted pipelines now joblib-pickle under plain python (latent bug in the retrain path)
+- [Phase 05]: Inverted-calibration guard lives in save_artifact (the sole train->serve crossing point), not calibrate()/build_full_artifact — in-memory test bundles that never ship stay untouched
+- [Phase 05]: Placeholder calibrates on the train+calibration union via build_full_artifact's new calibration_slices kwarg — fixture's ~7-row calibration slice fit an INVERTED sigmoid map (a_=+0.70); regenerated placeholder has a proper increasing map (a_=-5.78)
+- [Phase 05]: explain_decision gained additive explainer=None kwarg so serving injects the process-level memoized TreeExplainer; frozen return contract untouched
+- [Phase 05]: Borderline example fico tuned to 650 (score 0.682 vs threshold 0.71); all three example outcomes verified stable through 2040 as the application-date anchor advances
 
 ### Pending Todos
 
@@ -115,6 +120,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-10T14:16:33.584Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-07-10T14:39:52.261Z
+Stopped at: Completed 05-02-PLAN.md
 Resume file: None
