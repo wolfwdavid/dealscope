@@ -77,12 +77,22 @@ def _to_object_dtype(X: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def _credit_age_feature_names_out(_transformer, _input_features):
+    """Module-level `feature_names_out` callback for the age FunctionTransformer.
+
+    Must be a NAMED module-level function (not a lambda): the fitted pipeline
+    is joblib-pickled into the artifact bundle, and standard pickle cannot
+    serialize a function-local lambda by reference.
+    """
+    return ["credit_history_years"]
+
+
 def _credit_age_transformer() -> Pipeline:
     """FunctionTransformer (date string -> credit_history_years) + median
     imputer for any unparseable/missing `earliest_cr_line` value."""
     ft = FunctionTransformer(
         _credit_age_years,
-        feature_names_out=lambda _tf, _in: ["credit_history_years"],
+        feature_names_out=_credit_age_feature_names_out,
     )
     return Pipeline([("age", ft), ("impute", SimpleImputer(strategy="median"))])
 
