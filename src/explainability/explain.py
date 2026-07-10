@@ -25,6 +25,7 @@ import pandas as pd
 import shap
 
 from src import config
+from src.explainability.reason_codes import reason_for
 from src.training.train import _XGB_FORBIDDEN_CHARS  # single source of truth for sanitize rule
 
 
@@ -96,6 +97,114 @@ def aggregate_shap(
     per_column = pd.DataFrame(np.asarray(shap_matrix), columns=list(columns))
     grouped = per_column.T.groupby([group_map[c] for c in columns]).sum().T
     return grouped.reindex(columns=list(config.FEATURE_ALLOWLIST), fill_value=0.0)
+
+
+def explain_decision(applicant: pd.DataFrame, bundle: dict, top_n: int = 4) -> dict:
+    """Per-applicant score + decision + mapped SHAP drivers (EXPL-02).
+
+    FROZEN CONTRACT — Phase 5's Gradio demo consumes this dict verbatim; do
+    not add, remove, or rename keys without updating that consumer:
+
+    ``{
+        "score": float,        # CALIBRATED P(bad) shown to the user (D-03)
+        "threshold": float,    # approve/decline cutoff from artifact metadata
+        "decision": str,       # "approve" iff score <= threshold else "decline"
+        "base_value": float,   # explainer expected raw margin (log-odds)
+        "drivers": [           # ALL 18 original features, sorted |shap| desc
+            {"feature": str, "shap_value": float, "direction": str}, ...
+        ],
+        "top_reasons": [       # up to top_n ADVERSE drivers (D-01), possibly []
+            {"feature": str, "reason_code": str, "shap_value": float,
+             "direction": "increases_risk"}, ...
+        ],
+    }``
+
+    Dual path (D-03): the score is `calibrator.predict_proba` — the
+    calibrated probability the user sees — while the SHAP attribution is
+    computed on the RAW booster that actually drove it (never the
+    calibration wrapper; shap/shap#899).
+
+    Direction semantics are NON-CAUSAL (D-04): "increases_risk" means the
+    booster's margin toward P(bad) rose because of the association the model
+    weighted for this feature's value — it is a statement about the model's
+    score, never a real-world causal claim about default.
+
+    top_reasons (D-01): drivers with POSITIVE aggregated SHAP push the
+    margin toward higher P(bad), i.e. toward DECLINE — these are the
+    "most-negative-for-the-applicant" contributions. They are sorted by
+    shap_value descending, capped at `top_n` (default 4, the FCRA/ECOA
+    adverse-action convention), and each carries its plain-language
+    `reason_code` from `src.explainability.reason_codes`. Fewer than top_n
+    adverse drivers yields fewer entries; zero yields []. Reasons are
+    computed regardless of the decision — the adverse-action NOTICE layer
+    (src/explainability/adverse_action.py) is what gates on decline.
+
+    `applicant` must be a 1-row raw allowlist-schema DataFrame (the columns
+    in `metadata["feature_list"]` / `select_features` output).
+
+    Structured data only — no printing, no plotting.
+    """
+    if len(applicant) != 1:
+        raise ValueError(
+            f"explain_decision expects exactly 1 row, got {len(applicant)}"
+        )
+    pipeline, calibrator, metadata = (
+        bundle["pipeline"],
+        bundle["calibrator"],
+        bundle["metadata"],
+    )
+
+    # Score: calibrated P(bad) — what the user sees (D-03).
+    score = float(calibrator.predict_proba(applicant)[:, 1][0])
+
+    # Decision: the exact src/training/threshold.py rule — never re-derived.
+    threshold = float(metadata["threshold"])
+    decision = "approve" if score <= threshold else "decline"
+
+    # Attribution: raw booster SHAP on the preprocessed matrix (D-03),
+    # aggregated back to the 18 original feature names (D-04).
+    X_trans = preprocess_for_shap(pipeline, applicant)
+    explainer = build_explainer(pipeline)
+    sv = np.asarray(explainer.shap_values(X_trans))
+    base_value = float(np.ravel(explainer.expected_value)[0])
+    agg = aggregate_shap(sv, list(X_trans.columns), feature_group_map(pipeline))
+    row = agg.iloc[0]
+
+    drivers = sorted(
+        (
+            {
+                "feature": f,
+                "shap_value": float(v),
+                "direction": "increases_risk" if v > 0 else "decreases_risk",
+            }
+            for f, v in row.items()
+        ),
+        key=lambda d: abs(d["shap_value"]),
+        reverse=True,
+    )
+
+    top_reasons = [
+        {
+            "feature": d["feature"],
+            "reason_code": reason_for(d["feature"]),
+            "shap_value": d["shap_value"],
+            "direction": d["direction"],
+        }
+        for d in sorted(
+            (d for d in drivers if d["shap_value"] > 0),
+            key=lambda d: d["shap_value"],
+            reverse=True,
+        )[:top_n]
+    ]
+
+    return {
+        "score": score,
+        "threshold": threshold,
+        "decision": decision,
+        "base_value": base_value,
+        "drivers": drivers,
+        "top_reasons": top_reasons,
+    }
 
 
 def global_importance(pipeline, X: pd.DataFrame) -> dict:
