@@ -16,6 +16,7 @@ An underwriter (or interviewer) can enter a deal's parameters and instantly see 
 - ✓ Single trained, calibrated XGBoost PD model artifact (the train→serve contract) — Phase 2 (MODL-01…05; 60 tests green, cv="prefit" calibration, monotone constraints on DTI/FICO/delinquencies, cost-based expected-loss threshold, one joblib bundle)
 - ✓ Evaluation metrics + honest fair-lending documentation — Phase 3 (EVAL-01…04, FAIR-01…03; 103 tests green, metrics.json + EVALUATION.md + plots, expected-loss business framing, four-fifths geographic parity check, ECOA posture disclosing no protected-class fields)
 - ✓ Plain-language explainability engine — Phase 4 (EXPL-01…04; 122 tests green, TreeExplainer on raw booster only, 18-feature ECOA reason-code dictionary with coverage test, explain_decision structured contract, FCRA up-to-4-reason adverse-action preview)
+- ✓ Live Gradio demo + push-ready HF Space config — Phase 5 (DEMO-01…06; 162 tests green, 18-field plain-language form, SHAP waterfall PNG, three verified example applicants, single inference.score() choke-point, committed 32KB placeholder artifact with retrain-swap command, README YAML + split requirements)
 
 ### Active
 
@@ -78,4 +79,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-10 after Phase 4 (Explainability Layer) completion*
+*Last updated: 2026-07-10 after Phase 5 (Gradio Demo & HF Deployment) completion*
