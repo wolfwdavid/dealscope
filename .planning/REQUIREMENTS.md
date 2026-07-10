@@ -46,12 +46,12 @@ Requirements for initial release (34 total). Each maps to roadmap phases.
 
 ### Demo (HuggingFace Gradio)
 
-- [ ] **DEMO-01**: Gradio app with an applicant-input form using plain-language labels
-- [ ] **DEMO-02**: Live output: risk score + approve/decline verdict on submit
+- [x] **DEMO-01**: Gradio app with an applicant-input form using plain-language labels
+- [x] **DEMO-02**: Live output: risk score + approve/decline verdict on submit
 - [x] **DEMO-03**: Per-decision SHAP visual (waterfall/force) plus plain-language top reasons in the UI
 - [x] **DEMO-04**: Pre-loaded example applicants (clear approve, clear decline, borderline) to de-risk the live demo
 - [x] **DEMO-05**: Single serving choke-point (`inference.score()`) shared by the app and tests — no reimplemented preprocessing
-- [ ] **DEMO-06**: HF Space config (README YAML pinning python_version/sdk_version; split runtime vs. dev requirements) — built locally, ready to push
+- [x] **DEMO-06**: HF Space config (README YAML pinning python_version/sdk_version; split runtime vs. dev requirements) — built locally, ready to push
 
 ### Repository & Rigor
 
@@ -116,12 +116,12 @@ Which phases cover which requirements. Populated during roadmap creation.
 | EXPL-02 | Phase 4 | Complete |
 | EXPL-03 | Phase 4 | Complete |
 | EXPL-04 | Phase 4 | Complete |
-| DEMO-01 | Phase 5 | Pending |
-| DEMO-02 | Phase 5 | Pending |
+| DEMO-01 | Phase 5 | Complete |
+| DEMO-02 | Phase 5 | Complete |
 | DEMO-03 | Phase 5 | Complete |
 | DEMO-04 | Phase 5 | Complete |
 | DEMO-05 | Phase 5 | Complete |
-| DEMO-06 | Phase 5 | Pending |
+| DEMO-06 | Phase 5 | Complete |
 | REPO-01 | Phase 6 | Pending |
 | REPO-02 | Phase 6 | Pending |
 | REPO-03 | Phase 6 | Pending |

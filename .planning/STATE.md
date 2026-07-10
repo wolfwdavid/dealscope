@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 05-02-PLAN.md
-last_updated: "2026-07-10T14:39:52.266Z"
+stopped_at: Completed 05-03-PLAN.md
+last_updated: "2026-07-10T14:49:36.481Z"
 progress:
   total_phases: 6
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 15
-  completed_plans: 14
+  completed_plans: 15
 ---
 
 # Project State
@@ -60,6 +60,7 @@ Plan: 3 of 3
 | Phase 04 P02 | 8 | 2 tasks | 4 files |
 | Phase 05 P01 | 7 | 2 tasks | 9 files |
 | Phase 05 P02 | 32min | 3 tasks | 15 files |
+| Phase 05 P03 | 6min | 3 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -108,6 +109,8 @@ Recent decisions affecting current work:
 - [Phase 05]: Placeholder calibrates on the train+calibration union via build_full_artifact's new calibration_slices kwarg — fixture's ~7-row calibration slice fit an INVERTED sigmoid map (a_=+0.70); regenerated placeholder has a proper increasing map (a_=-5.78)
 - [Phase 05]: explain_decision gained additive explainer=None kwarg so serving injects the process-level memoized TreeExplainer; frozen return contract untouched
 - [Phase 05]: Borderline example fico tuned to 650 (score 0.682 vs threshold 0.71); all three example outcomes verified stable through 2040 as the application-date anchor advances
+- [Phase 05]: app.py is import-safe thin wiring: all demo behavior lives in gradio-free src/serving/ui.py (unit-tested without a server); inputs list built from FIELD_ORDER so predict(*values) alignment fails loud at build time
+- [Phase 05]: requirements.txt pins the 9 exact verified local Python 3.11 versions (gradio 6.9.0 etc.); README front matter is the HF Space config with a PHASE6-BODY marker reserving the append point for the full Phase 6 README
 
 ### Pending Todos
 
@@ -120,6 +123,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-10T14:39:52.261Z
-Stopped at: Completed 05-02-PLAN.md
+Last session: 2026-07-10T14:49:36.476Z
+Stopped at: Completed 05-03-PLAN.md
 Resume file: None
