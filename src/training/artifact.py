@@ -31,6 +31,7 @@ def build_metadata(
     val_auc=None,
     scale_pos_weight=None,
     feature_list=None,
+    provenance="real-data (Lending Club CSV)",
 ):
     """Assemble the metadata sidecar carried INSIDE the bundle (D-07).
 
@@ -51,15 +52,21 @@ def build_metadata(
     feature_list:
         Optional override of the model's input feature list. Defaults to
         `config.FEATURE_ALLOWLIST`.
+    provenance:
+        Human-readable label of WHAT the model was trained on, so the demo
+        UI can honestly state which model is loaded (D-03). Defaults to
+        "real-data (Lending Club CSV)"; the placeholder builder overrides it
+        with "placeholder (synthetic fixture)".
 
     Returns
     -------
     dict
         The metadata sidecar: threshold, cost assumptions (lgd + margin),
         chosen hyperparameters, scale_pos_weight, val_auc, feature list,
-        train vintages, and the data snapshot date.
+        train vintages, the data snapshot date, and provenance.
     """
     return {
+        "provenance": provenance,
         "threshold": threshold_info["threshold"],
         "cost_assumptions": {"lgd": threshold_info["lgd"], "margin": threshold_info["margin"]},
         "chosen_params": dict(chosen_params),

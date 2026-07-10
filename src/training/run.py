@@ -32,7 +32,14 @@ def _train_vintages(clean_df):
     return {"min": str(s.min().date()), "max": str(s.max().date())}
 
 
-def build_full_artifact(clean_df, search_space=None, method="sigmoid", lgd=None, margin=None):
+def build_full_artifact(
+    clean_df,
+    search_space=None,
+    method="sigmoid",
+    lgd=None,
+    margin=None,
+    provenance="real-data (Lending Club CSV)",
+):
     """Train -> calibrate (on calibration slice) -> threshold (on validation
     slice) -> metadata. Returns (pipeline, calibrator, metadata).
 
@@ -50,6 +57,10 @@ def build_full_artifact(clean_df, search_space=None, method="sigmoid", lgd=None,
     lgd, margin:
         Optional cost-assumption overrides for the expected-loss threshold
         (default to `config.DEFAULT_LGD` / `config.DEFAULT_MARGIN`).
+    provenance:
+        Passed through to `build_metadata` so the artifact self-identifies
+        what it was trained on (D-03). Default is the real-data label; the
+        placeholder builder (`src.training.build_placeholder`) overrides it.
 
     Returns
     -------
@@ -73,6 +84,7 @@ def build_full_artifact(clean_df, search_space=None, method="sigmoid", lgd=None,
         tv,
         val_auc=res["val_auc"],
         scale_pos_weight=res["scale_pos_weight"],
+        provenance=provenance,
     )
     return pipeline, calibrator, meta
 
@@ -80,6 +92,12 @@ def build_full_artifact(clean_df, search_space=None, method="sigmoid", lgd=None,
 def main():  # pragma: no cover - real-data entry point, exercised manually
     """Real-data CLI entry point: load + clean the actual Lending Club CSV,
     build the full artifact, and save it to `config.ARTIFACT_PATH`.
+
+    `python -m src.training.run` is THE one documented retrain-and-swap
+    command (D-03): it writes `config.ARTIFACT_PATH` (models/pipeline.joblib),
+    which serving prefers over the committed placeholder
+    (models/placeholder.joblib) whenever it is present — running this command
+    swaps the served model in place, no other step needed.
 
     Raises `FileNotFoundError` (via `src.data.load.load_raw`) with download
     instructions if the CSV is not present at `data/raw/`.

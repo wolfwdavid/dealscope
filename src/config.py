@@ -151,6 +151,11 @@ CREDIT_HISTORY_ASOF = DATA_SNAPSHOT  # "2018-12-31"
 MODELS_DIR = PROJECT_ROOT / "models"
 ARTIFACT_PATH = MODELS_DIR / "pipeline.joblib"
 
+# --- Phase 5: committed demo placeholder artifact (D-03) ---
+# models/ build outputs stay gitignored; placeholder.joblib is the ONE
+# committed exception (tiny, fixture-trained) so the demo runs on clone.
+PLACEHOLDER_ARTIFACT_PATH = MODELS_DIR / "placeholder.joblib"
+
 # --- Phase 3: fair-lending geographic parity (D-01/D-03) ---
 SEGMENT_COL = "addr_state"        # geography PROXY dimension (never a model input)
 FOUR_FIFTHS_RATIO = 0.80          # EEOC/fair-lending 80% adverse-impact-ratio rule
