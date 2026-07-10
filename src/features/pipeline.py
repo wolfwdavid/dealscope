@@ -20,6 +20,8 @@ plans:
     dict keyed by name regardless of the one-hot matrix's width.
 """
 
+import warnings
+
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -30,14 +32,31 @@ from sklearn.preprocessing import FunctionTransformer, OneHotEncoder
 from src import config
 
 
-def _credit_age_years(X: pd.DataFrame) -> pd.DataFrame:
+def _credit_age_years(X: pd.DataFrame, asof=None) -> pd.DataFrame:
     """Convert a single-column `earliest_cr_line` "%b-%Y" string frame into
-    whole years of credit history relative to the fixed
-    `config.CREDIT_HISTORY_ASOF` anchor (stateless, identical train/serve)."""
+    years of credit history relative to an anchor date.
+
+    TRAINING uses the fixed `config.CREDIT_HISTORY_ASOF` snapshot anchor
+    (`asof=None`, the default — stateless and identical at train time).
+    SERVING re-anchors on the APPLICATION DATE by passing `asof`, wired into
+    the fitted FunctionTransformer via `set_serving_anchor` (D-02).
+
+    Negative values (earliest_cr_line postdating the anchor) can never reach
+    the model: they clamp to 0 with a UserWarning. NaT-parsed rows stay NaN
+    for the downstream median imputer.
+    """
     col = X.iloc[:, 0]
     parsed = pd.to_datetime(col, format="%b-%Y", errors="coerce")
-    asof = pd.Timestamp(config.CREDIT_HISTORY_ASOF)
-    years = (asof - parsed).dt.days / 365.25
+    anchor = pd.Timestamp(asof) if asof is not None else pd.Timestamp(config.CREDIT_HISTORY_ASOF)
+    years = (anchor - parsed).dt.days / 365.25
+    if (years < 0).any():  # False for NaN, so NaT rows pass through untouched
+        warnings.warn(
+            f"{int((years < 0).sum())} earliest_cr_line value(s) postdate anchor "
+            f"{anchor.date()}; credit_history_years clamped to 0",
+            UserWarning,
+            stacklevel=2,
+        )
+        years = years.clip(lower=0)
     return years.to_frame("credit_history_years")
 
 
@@ -114,3 +133,23 @@ def transformed_feature_names(fitted_pre: ColumnTransformer) -> list[str]:
     dict) have one canonical place to fetch the transformed feature order.
     """
     return list(fitted_pre.get_feature_names_out())
+
+
+def set_serving_anchor(fitted_pipeline, asof) -> None:
+    """Re-anchor credit_history_years on the APPLICATION DATE for serving (D-02).
+
+    Mutates the FITTED pipeline instance's age FunctionTransformer kw_args so
+    every subsequent .transform()/.predict_proba() computes credit history
+    relative to `asof` instead of the training-time CREDIT_HISTORY_ASOF
+    snapshot. Instance-scoped: training code never calls this, so the
+    train-time transform stays anchored on the fixed snapshot.
+    `fitted_pipeline` is the full model Pipeline whose first step is named
+    "preprocessor" (the artifact bundle's `pipeline`), or any Pipeline
+    exposing that step name.
+    """
+    ft = (
+        fitted_pipeline.named_steps["preprocessor"]
+        .named_transformers_["age"]
+        .named_steps["age"]
+    )
+    ft.kw_args = {"asof": pd.Timestamp(asof)}
