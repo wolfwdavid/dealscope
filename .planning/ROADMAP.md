@@ -85,7 +85,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Reason-code dictionary (all 18 features) + SHAP TreeExplainer engine on the raw booster with one-hot-to-parent aggregation and global importance (EXPL-01/03)
+- [x] 04-01-PLAN.md — Reason-code dictionary (all 18 features) + SHAP TreeExplainer engine on the raw booster with one-hot-to-parent aggregation and global importance (EXPL-01/03)
 - [ ] 04-02-PLAN.md — Per-decision explain_decision() contract + adverse-action-notice preview with up-to-4 deduped plain-language reasons (EXPL-02/04)
 
 ### Phase 5: Gradio Demo & HuggingFace Deployment

@@ -39,9 +39,9 @@ Requirements for initial release (34 total). Each maps to roadmap phases.
 
 ### Explainability
 
-- [ ] **EXPL-01**: Global feature-importance summary via SHAP TreeExplainer on the raw booster
+- [x] **EXPL-01**: Global feature-importance summary via SHAP TreeExplainer on the raw booster
 - [ ] **EXPL-02**: Per-decision SHAP explanation showing the top drivers for an individual applicant
-- [ ] **EXPL-03**: Reason-code dictionary mapping features → ECOA-style adverse-action categories in plain language
+- [x] **EXPL-03**: Reason-code dictionary mapping features → ECOA-style adverse-action categories in plain language
 - [ ] **EXPL-04**: Generate an adverse-action-notice preview (top reasons) for a declined applicant
 
 ### Demo (HuggingFace Gradio)
@@ -112,9 +112,9 @@ Which phases cover which requirements. Populated during roadmap creation.
 | FAIR-01 | Phase 3 | Complete |
 | FAIR-02 | Phase 3 | Complete |
 | FAIR-03 | Phase 3 | Complete |
-| EXPL-01 | Phase 4 | Pending |
+| EXPL-01 | Phase 4 | Complete |
 | EXPL-02 | Phase 4 | Pending |
-| EXPL-03 | Phase 4 | Pending |
+| EXPL-03 | Phase 4 | Complete |
 | EXPL-04 | Phase 4 | Pending |
 | DEMO-01 | Phase 5 | Pending |
 | DEMO-02 | Phase 5 | Pending |

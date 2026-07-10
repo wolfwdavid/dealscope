@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 4 context gathered
-last_updated: "2026-07-10T12:49:04.050Z"
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-07-10T13:25:44.675Z"
 progress:
   total_phases: 6
   completed_phases: 3
-  total_plans: 10
-  completed_plans: 10
+  total_plans: 12
+  completed_plans: 11
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-07-08)
 ## Current Position
 
 Phase: 04 (explainability-layer) — EXECUTING
-Plan: 1 of ?
+Plan: 2 of 2 (04-01 complete)
 
 ## Performance Metrics
 
@@ -56,6 +56,7 @@ Plan: 1 of ?
 | Phase 03 P01 | 12 | 2 tasks | 5 files |
 | Phase 03 P02 | 6 | 2 tasks | 3 files |
 | Phase 03 P03 | 38 | 2 tasks | 5 files |
+| Phase 04 P01 | 6 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -92,6 +93,9 @@ Recent decisions affecting current work:
 - [Phase 03]: evaluate_on_test threads raw y_test/p_bad through a private _raw key so build_report can plot without re-scoring; write_metrics_json always strips it before dumping
 - [Phase 03]: metrics.json NaN/inf sanitized to null via a recursive _sanitize() before json.dump, so single-class test-slice AUC/KS stay valid JSON
 - [Phase 03]: reports/ (metrics.json, EVALUATION.md, figures/) gitignored as generated build output, mirroring the models/ precedent
+- [Phase 04]: TreeExplainer built on the raw booster via get_booster() with explicit feature_perturbation=tree_path_dependent (no background data, pinned algorithm; shap#899)
+- [Phase 04]: One-hot SHAP contributions aggregated to parent features via fitted encoder categories_ + shared _XGB_FORBIDDEN_CHARS sanitize regex, never by underscore-splitting; aggregate_shap fails loud on unmapped columns
+- [Phase 04]: REASON_CODES is the single source of adverse-action wording (18/18 allowlist coverage, non-causal language, fail-loud lookup)
 
 ### Pending Todos
 
@@ -104,6 +108,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-10T00:40:28.533Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-explainability-layer/04-CONTEXT.md
+Last session: 2026-07-10T13:25:44.669Z
+Stopped at: Completed 04-01-PLAN.md
+Resume file: None
