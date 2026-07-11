@@ -115,10 +115,11 @@ Plans:
   3. `MODEL_CARD.md` documents intended use, limitations, and honest AUC/fair-lending caveats
   4. A pytest suite (leakage test, pipeline round-trip, serving regression, SHAP sanity bounds) exists and passes
   5. GitHub Actions CI runs lint + tests + a smoke training run on push, and a LICENSE plus explicit "demonstration only, not a production lending system" disclaimer are present
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 06-01: TBD
+- [ ] 06-01-PLAN.md — README body + metrics table, MODEL_CARD.md, MIT LICENSE, Python 3.11 pin reconciliation (REPO-02/03/06)
+- [ ] 06-02-PLAN.md — REPO-04 test-type mapping + tests/README.md, GitHub Actions CI (lint/tests/smoke-train), final repo-structure & honesty audit (REPO-01/04/05)
 
 ## Progress
 
