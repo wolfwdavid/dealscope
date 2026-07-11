@@ -137,6 +137,8 @@ the synthetic fixture plus the test suite is the exploration record.
 ## Testing
 
 `python -m pytest` runs the full fixture-only suite (162+ tests).
+See `tests/README.md` for the map of named test types (leakage, pipeline
+round-trip, serving regression, SHAP sanity bounds) to concrete tests.
 
 ## Fair Lending & Model Card
 

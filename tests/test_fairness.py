@@ -6,8 +6,6 @@ column, never a model input. See D-01/D-02/D-03 in
 .planning/phases/03-evaluation-fair-lending-documentation/03-CONTEXT.md.
 """
 
-import numpy as np
-
 from src import config
 from src.evaluation.fairness import (
     approval_rate_by_segment,
