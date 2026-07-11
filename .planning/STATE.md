@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 05-03-PLAN.md
-last_updated: "2026-07-11T02:23:17.054Z"
+stopped_at: Completed 06-01-PLAN.md
+last_updated: "2026-07-11T02:53:12.344Z"
 progress:
   total_phases: 6
   completed_phases: 5
-  total_plans: 15
-  completed_plans: 15
+  total_plans: 17
+  completed_plans: 16
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-07-08)
 ## Current Position
 
 Phase: 06 (repo-polish-tests-ci-documentation) — EXECUTING
-Plan: 1 of ?
+Plan: 2 of 2 (06-01 complete; 06-02 next)
 
 ## Performance Metrics
 
@@ -61,6 +61,7 @@ Plan: 1 of ?
 | Phase 05 P01 | 7 | 2 tasks | 9 files |
 | Phase 05 P02 | 32min | 3 tasks | 15 files |
 | Phase 05 P03 | 6min | 3 tasks | 7 files |
+| Phase 06 P01 | 6min | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -111,6 +112,9 @@ Recent decisions affecting current work:
 - [Phase 05]: Borderline example fico tuned to 650 (score 0.682 vs threshold 0.71); all three example outcomes verified stable through 2040 as the application-date anchor advances
 - [Phase 05]: app.py is import-safe thin wiring: all demo behavior lives in gradio-free src/serving/ui.py (unit-tested without a server); inputs list built from FIELD_ORDER so predict(*values) alignment fails loud at build time
 - [Phase 05]: requirements.txt pins the 9 exact verified local Python 3.11 versions (gradio 6.9.0 etc.); README front matter is the HF Space config with a PHASE6-BODY marker reserving the append point for the full Phase 6 README
+- [Phase 06]: README metrics table transcribed from freshly generated placeholder metrics.json; null AUC/KS rendered as N/A (degenerate fixture test slice) rather than fabricated
+- [Phase 06]: pyproject reconciled to Python >=3.11 with floors from verified requirements.txt pins; pyarrow dropped, matplotlib added, gradio stays a requirements.txt serving concern
+- [Phase 06]: Pre-existing ruff F401 in tests/test_fairness.py deferred to 06-02 (owns lint/CI) via deferred-items.md
 
 ### Pending Todos
 
@@ -123,6 +127,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-10T14:49:36.476Z
-Stopped at: Completed 05-03-PLAN.md
+Last session: 2026-07-11T02:53:12.338Z
+Stopped at: Completed 06-01-PLAN.md
 Resume file: None
