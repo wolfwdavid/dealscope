@@ -55,11 +55,11 @@ Requirements for initial release (34 total). Each maps to roadmap phases.
 
 ### Repository & Rigor
 
-- [ ] **REPO-01**: Clean, reproducible repo structure (src/ by pipeline stage, notebooks/ exploratory only, tiered gitignored data/)
+- [x] **REPO-01**: Clean, reproducible repo structure (src/ by pipeline stage, notebooks/ exploratory only, tiered gitignored data/)
 - [x] **REPO-02**: README with metrics table, architecture summary, data provenance, and reproduction steps
 - [x] **REPO-03**: MODEL_CARD.md documenting intended use, limitations, and the honest AUC/fair-lending caveats
-- [ ] **REPO-04**: pytest suite (leakage test, pipeline round-trip, serving regression, SHAP sanity bounds)
-- [ ] **REPO-05**: GitHub Actions CI (lint + tests + smoke training run)
+- [x] **REPO-04**: pytest suite (leakage test, pipeline round-trip, serving regression, SHAP sanity bounds)
+- [x] **REPO-05**: GitHub Actions CI (lint + tests + smoke training run)
 - [x] **REPO-06**: LICENSE + explicit "demonstration only, not a production lending system" disclaimer
 
 ## v2 Requirements
@@ -122,11 +122,11 @@ Which phases cover which requirements. Populated during roadmap creation.
 | DEMO-04 | Phase 5 | Complete |
 | DEMO-05 | Phase 5 | Complete |
 | DEMO-06 | Phase 5 | Complete |
-| REPO-01 | Phase 6 | Pending |
+| REPO-01 | Phase 6 | Complete |
 | REPO-02 | Phase 6 | Complete |
 | REPO-03 | Phase 6 | Complete |
-| REPO-04 | Phase 6 | Pending |
-| REPO-05 | Phase 6 | Pending |
+| REPO-04 | Phase 6 | Complete |
+| REPO-05 | Phase 6 | Complete |
 | REPO-06 | Phase 6 | Complete |
 
 **Coverage:**

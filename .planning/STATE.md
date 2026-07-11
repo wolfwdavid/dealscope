@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 06-01-PLAN.md
-last_updated: "2026-07-11T02:53:12.344Z"
+stopped_at: Completed 06-02-PLAN.md
+last_updated: "2026-07-11T03:01:04.126Z"
 progress:
   total_phases: 6
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 17
-  completed_plans: 16
+  completed_plans: 17
 ---
 
 # Project State
@@ -62,6 +62,7 @@ Plan: 2 of 2 (06-01 complete; 06-02 next)
 | Phase 05 P02 | 32min | 3 tasks | 15 files |
 | Phase 05 P03 | 6min | 3 tasks | 7 files |
 | Phase 06 P01 | 6min | 3 tasks | 4 files |
+| Phase 06 P02 | 5min | 3 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -115,6 +116,9 @@ Recent decisions affecting current work:
 - [Phase 06]: README metrics table transcribed from freshly generated placeholder metrics.json; null AUC/KS rendered as N/A (degenerate fixture test slice) rather than fabricated
 - [Phase 06]: pyproject reconciled to Python >=3.11 with floors from verified requirements.txt pins; pyarrow dropped, matplotlib added, gradio stays a requirements.txt serving concern
 - [Phase 06]: Pre-existing ruff F401 in tests/test_fairness.py deferred to 06-02 (owns lint/CI) via deferred-items.md
+- [Phase 06]: No CI badge in README until a real GitHub remote exists (guessed slug = fake badge); ci.yml documents the badge URL pattern for post-push
+- [Phase 06]: Smoke-train validated locally via temp-path build() so the committed placeholder.joblib is never dirtied; CI runs the plain module command in a throwaway workspace
+- [Phase 06]: Three internal-attribution comments in src/config.py and tests/test_leakage.py reworded at source during the D-06 honesty sweep
 
 ### Pending Todos
 
@@ -127,6 +131,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-07-11T02:53:12.338Z
-Stopped at: Completed 06-01-PLAN.md
+Last session: 2026-07-11T03:01:04.119Z
+Stopped at: Completed 06-02-PLAN.md
 Resume file: None

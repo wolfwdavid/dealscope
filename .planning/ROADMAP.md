@@ -119,7 +119,7 @@ Plans:
 
 Plans:
 - [x] 06-01-PLAN.md — README body + metrics table, MODEL_CARD.md, MIT LICENSE, Python 3.11 pin reconciliation (REPO-02/03/06)
-- [ ] 06-02-PLAN.md — REPO-04 test-type mapping + tests/README.md, GitHub Actions CI (lint/tests/smoke-train), final repo-structure & honesty audit (REPO-01/04/05)
+- [x] 06-02-PLAN.md — REPO-04 test-type mapping + tests/README.md, GitHub Actions CI (lint/tests/smoke-train), final repo-structure & honesty audit (REPO-01/04/05)
 
 ## Progress
 
