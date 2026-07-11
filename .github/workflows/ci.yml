@@ -1,0 +1,60 @@
+# After pushing to GitHub, add a status badge to README.md:
+# https://github.com/<owner>/<repo>/actions/workflows/ci.yml/badge.svg
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Test (fixture-only, no dataset needed)
+        run: python -m pytest -q
+
+  smoke-train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Smoke training run (rebuild placeholder artifact end-to-end)
+        run: python -m src.training.build_placeholder
+      - name: Verify rebuilt artifact loads and serves
+        run: |
+          python - <<'PY'
+          from src import config
+          from src.training.artifact import load_artifact
+          bundle = load_artifact(config.PLACEHOLDER_ARTIFACT_PATH)
+          assert set(bundle) >= {"pipeline", "calibrator", "metadata"}
+          assert 0 < bundle["metadata"]["threshold"] < 1
+          from src.serving.inference import score_with_bundle
+          from src.serving.examples import EXAMPLE_APPLICANTS
+          result = score_with_bundle(EXAMPLE_APPLICANTS["clear_decline"], bundle)
+          assert result["decision"] in {"approve", "decline"}
+          print("smoke-train OK:", result["decision"], round(result["score"], 3))
+          PY
