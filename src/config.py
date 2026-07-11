@@ -100,7 +100,7 @@ PROXY_COLS = ("zip_code", "addr_state", "emp_title")
 # --- Time-aware chronological split fractions (D-06) ---
 SPLIT_FRACTIONS = {"train": 0.60, "calibration": 0.15, "validation": 0.15, "test": 0.10}
 
-# --- Leakage test standalone-AUC flag threshold (Claude discretion ~0.75, tunable) ---
+# --- Leakage test standalone-AUC flag threshold (~0.75, tunable) ---
 LEAKAGE_AUC_THRESHOLD = 0.75
 
 # --- Phase 2: Monotone constraints (D-03) ---
@@ -141,7 +141,7 @@ XGB_SEARCH_SPACE = {
     "colsample_bytree": [0.9],
 }
 
-# --- Phase 2: credit-history feature anchor (Claude discretion) ---
+# --- Phase 2: credit-history feature anchor ---
 # earliest_cr_line -> credit_history_years is computed relative to this fixed anchor so
 # the transform is stateless and IDENTICAL at train and serve time (documented approximation;
 # a real system would anchor on the application date).

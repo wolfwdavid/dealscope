@@ -97,9 +97,13 @@ src/
   explainability/  # TreeExplainer engine, reason codes, adverse-action notice
   serving/         # inference.score(), waterfall renderer, examples, gradio-free UI layer
 app.py             # thin Gradio Blocks wiring (HF Space entry point)
-tests/             # 162+ tests, fixture-only (no dataset needed)
+tests/             # 162+ tests, fixture-only (no dataset needed); README.md maps the named test types
+docs/              # FEATURE_MANIFEST.md — the leakage-safe allowlist rationale
 models/            # gitignored build output; placeholder.joblib is the one committed model
 data/, reports/    # gitignored (raw data is never committed; reports are regenerable)
+.github/workflows/ # CI: ruff lint + full test suite + placeholder smoke-train
+LICENSE            # MIT
+MODEL_CARD.md      # intended use, fair-lending posture, limitations
 ```
 
 All logic lives in tested `src/` modules — there are no exploratory notebooks;

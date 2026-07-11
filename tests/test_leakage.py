@@ -97,7 +97,7 @@ def test_standalone_auc_guard_passes_on_legitimate_synthetic_features(clean_fixt
 
     # DATE_FEATURES (earliest_cr_line) is a raw date string, not yet
     # converted to a credit-age-years numeric signal at this stage of the
-    # pipeline — skipped here by design (Claude's discretion per plan).
+    # pipeline — skipped here by design.
 
 
 def test_standalone_auc_guard_fires_on_injected_leakage(clean_fixture):
