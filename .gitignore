@@ -4,6 +4,10 @@ data/processed/*.parquet
 models/*
 !models/placeholder.joblib
 reports/
+# Local-only: development workflow notes and personal prep (never published)
+.planning/
+CLAUDE.md
+interview-prep/
 __pycache__/
 *.pyc
 .pytest_cache/
